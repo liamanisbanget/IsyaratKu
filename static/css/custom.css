@@ -1,0 +1,432 @@
+/* ============================================================================
+ * IsyaratKu — Coastal Pastel Editorial Design System (60-30-10 + WCAG AA)
+ * 60% Surface/Canvas: #F9FAF7 (warm Lychee white), #FFFFFF, #F4F3E8 / #EDECDB
+ * 30% Brand/Structure: #6BB1AD (Veranda Blue), #A7BCBD (Sky Cloud),
+ *     #ECF5F4 (soft tint), #2D7A76 (accessible dark primary, hover #23615E)
+ * 10% Warm Accents: #E5A9A9 (Melon, tint #FBF1F1), #E6748E (Cupid Pink),
+ *     #B84562 (accessible dark rose/destructive hover)
+ * ============================================================================ */
+
+:root {
+  --bg-canvas: #F9FAF7;
+  --surface: #FFFFFF;
+  --surface-lychee: #F4F3E8;
+  --surface-lychee-chip: #EDECDB;
+  --border-subtle: rgba(167, 188, 189, 0.35);
+  --border-strong: rgba(167, 188, 189, 0.65);
+
+  --text-primary: #1E2F32;
+  --text-secondary: #4A5D60;
+  --text-muted: #6E8184;
+
+  --veranda: #6BB1AD;
+  --sky-cloud: #A7BCBD;
+  --accent-soft: #ECF5F4;
+  --accent-border: rgba(107, 177, 173, 0.45);
+  --accent-primary: #2D7A76;
+  --accent-hover: #23615E;
+
+  --melon: #E5A9A9;
+  --melon-soft: #FBF1F1;
+  --cupid-pink: #E6748E;
+  --rose-dark: #B84562;
+
+  --radius-card: 20px;
+  --radius-control: 12px;
+  --radius-pill: 999px;
+
+  --shadow-card: 0 8px 30px rgba(30, 47, 50, 0.05);
+  --shadow-pin: 0 10px 24px rgba(30, 47, 50, 0.12);
+  --transition-ui: 180ms ease;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1, h2, h3, h4, .font-heading {
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
+.font-mono-tabular {
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Global accessible focus ring (WCAG 2.4.7 & 1.4.11) */
+:where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: 2px solid var(--accent-primary);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 4px rgba(107, 177, 173, 0.28);
+}
+
+/* Uniform Lucide outline icon stroke weight */
+svg.lucide {
+  stroke-width: 1.75;
+}
+
+/* Coastal Editorial Card Surface (20px radius, airy diffused shadow) */
+.editorial-card {
+  background-color: var(--surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+  transition: border-color var(--transition-ui), box-shadow var(--transition-ui), transform var(--transition-ui);
+}
+
+.editorial-card-interactive:hover {
+  border-color: var(--accent-border);
+  box-shadow: 0 12px 32px rgba(30, 47, 50, 0.08);
+}
+
+/* Floating Circular Photo Pin on Indonesia Dot-Matrix Map */
+.map-pin-btn {
+  transition: transform 200ms ease, filter 200ms ease;
+}
+
+.map-pin-btn:hover {
+  transform: translateY(-4px);
+}
+
+.map-pin-photo {
+  border: 4px solid #FFFFFF;
+  box-shadow: var(--shadow-pin);
+  transition: border-color var(--transition-ui), transform var(--transition-ui);
+}
+
+.map-pin-btn:hover .map-pin-photo {
+  border-color: var(--accent-soft);
+  transform: scale(1.04);
+}
+
+/* Video mirror for natural webcam feel */
+.video-mirror {
+  transform: scaleX(-1);
+}
+
+/* Light Coastal Camera Standby Surface (No black box!) */
+.camera-stage {
+  background-color: #EEF3F2;
+  border: 1.5px dashed var(--sky-cloud);
+  border-radius: 16px;
+  transition: background-color var(--transition-ui), border-color var(--transition-ui);
+}
+
+.camera-stage.is-live {
+  background-color: #1E2F32;
+  border: 1px solid var(--border-subtle);
+}
+
+/* Subtle scanning line when camera is live */
+@keyframes scannerSweep {
+  0% {
+    top: 8%;
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.7;
+  }
+  85% {
+    opacity: 0.7;
+  }
+  100% {
+    top: 88%;
+    opacity: 0;
+  }
+}
+
+.scanner-line {
+  position: absolute;
+  left: 4%;
+  right: 4%;
+  height: 1.5px;
+  background-color: var(--veranda);
+  opacity: 0.7;
+  animation: scannerSweep 3s ease-in-out infinite;
+  pointer-events: none;
+}
+
+/* Subtle live dot pulse */
+@keyframes livePulse {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.45);
+    opacity: 0.3;
+  }
+}
+
+.status-dot-pulse {
+  position: relative;
+}
+
+.status-dot-pulse::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  background: inherit;
+  animation: livePulse 2s ease-in-out infinite;
+}
+
+/* Light SPA page transition */
+.spa-page {
+  animation: pageFadeIn 0.18s ease-out;
+}
+
+@keyframes pageFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Sidebar Active Nav Item (Soft Veranda Tint + Left Accent Bar) */
+.nav-item {
+  position: relative;
+  border-radius: var(--radius-control);
+  transition: background-color var(--transition-ui), color var(--transition-ui);
+}
+
+.nav-item.active {
+  background-color: var(--accent-soft);
+  color: var(--accent-primary);
+  font-weight: 600;
+}
+
+.nav-item.active::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 7px;
+  bottom: 7px;
+  width: 3px;
+  border-radius: 0 4px 4px 0;
+  background-color: var(--accent-primary);
+}
+
+.nav-item.active i,
+.nav-item.active svg {
+  color: var(--accent-primary);
+}
+
+/* Custom Modern Range Slider with Dynamic Filled Track (#2D7A76 left / #E4EBEB right) */
+input[type="range"].isyarat-range {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 6px;
+  border-radius: 9999px;
+  background: linear-gradient(
+    to right,
+    var(--accent-primary) 0%,
+    var(--accent-primary) var(--range-progress, 50%),
+    #E2EAE9 var(--range-progress, 50%),
+    #E2EAE9 100%
+  );
+  outline: none;
+  cursor: pointer;
+}
+
+input[type="range"].isyarat-range::-webkit-slider-runnable-track {
+  height: 6px;
+  border-radius: 9999px;
+  background: transparent;
+}
+
+input[type="range"].isyarat-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  margin-top: -6px;
+  border-radius: 9999px;
+  background: #FFFFFF;
+  border: 2px solid var(--accent-primary);
+  box-shadow: 0 2px 6px rgba(30, 47, 50, 0.16);
+  cursor: pointer;
+  transition: transform var(--transition-ui), border-color var(--transition-ui), box-shadow var(--transition-ui);
+}
+
+input[type="range"].isyarat-range::-webkit-slider-thumb:hover {
+  transform: scale(1.08);
+  border-color: var(--accent-hover);
+  box-shadow: 0 3px 10px rgba(45, 122, 118, 0.25);
+}
+
+input[type="range"].isyarat-range::-moz-range-track {
+  height: 6px;
+  border-radius: 9999px;
+  background: #E2EAE9;
+}
+
+input[type="range"].isyarat-range::-moz-range-progress {
+  height: 6px;
+  border-radius: 9999px;
+  background: var(--accent-primary);
+}
+
+input[type="range"].isyarat-range::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  border-radius: 9999px;
+  background: #FFFFFF;
+  border: 2px solid var(--accent-primary);
+  box-shadow: 0 2px 6px rgba(30, 47, 50, 0.16);
+  cursor: pointer;
+  transition: transform var(--transition-ui), border-color var(--transition-ui);
+}
+
+/* Custom Select Dropdown (Consistent outline & coastal chevron) */
+.custom-select {
+  -webkit-appearance: none;
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%236E8184' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.75rem center;
+  background-size: 15px 15px;
+  padding-right: 2.35rem;
+}
+
+/* Native Details/Summary Accordion (Diagnostics) */
+details.diag-accordion > summary {
+  list-style: none;
+  cursor: pointer;
+}
+
+details.diag-accordion > summary::-webkit-details-marker {
+  display: none;
+}
+
+details.diag-accordion .diag-chevron {
+  transition: transform var(--transition-ui);
+}
+
+details.diag-accordion[open] .diag-chevron {
+  transform: rotate(180deg);
+}
+
+details.diag-accordion::details-content {
+  interpolate-size: allow-keywords;
+  overflow: clip;
+  contain: layout;
+}
+
+details.diag-accordion:not([open])::details-content {
+  block-size: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  details.diag-accordion::details-content {
+    transition: block-size 200ms ease, content-visibility 200ms ease;
+    transition-behavior: allow-discrete;
+  }
+}
+
+/* Avatar Swatch Active Ring */
+.avatar-swatch {
+  transition: transform var(--transition-ui), box-shadow var(--transition-ui);
+}
+
+.avatar-swatch:hover {
+  transform: scale(1.06);
+}
+
+.avatar-swatch.selected {
+  box-shadow: 0 0 0 2px #FFFFFF, 0 0 0 4px var(--accent-primary);
+  transform: scale(1.06);
+}
+
+/* Toast Notification */
+@keyframes toastSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.toast-enter {
+  animation: toastSlideIn 0.18s ease-out forwards;
+  border-radius: 14px !important;
+  box-shadow: 0 10px 28px rgba(30, 47, 50, 0.1) !important;
+}
+
+/* Dictionary Card */
+.dict-card {
+  border-radius: var(--radius-card);
+  border: 1px solid var(--border-subtle);
+  background-color: var(--surface);
+  box-shadow: var(--shadow-card);
+  transition: transform var(--transition-ui), border-color var(--transition-ui), box-shadow var(--transition-ui);
+}
+
+.dict-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--accent-border);
+  box-shadow: 0 12px 30px rgba(30, 47, 50, 0.08);
+}
+
+/* Hide scrollbar utility for small-mobile A-Z strip */
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Subtle Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(167, 188, 189, 0.65);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--veranda);
+}
+
+/* Respect Reduced Motion Preference (WCAG 2.3.3) */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .scanner-line,
+  .status-dot-pulse::after,
+  .spa-page,
+  .toast-enter,
+  .map-pin-btn,
+  .map-pin-photo,
+  .dict-card,
+  details.diag-accordion .diag-chevron {
+    animation: none !important;
+    transition: none !important;
+  }
+}

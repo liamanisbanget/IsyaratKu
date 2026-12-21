@@ -1,0 +1,2 @@
+# Tempatkan file model klasifikasi terlatih (.h5, .keras, .pkl, .joblib, atau .tflite) di direktori ini.
+# Opsional: tambahkan labels.json atau labels.txt untuk memetakan indeks kelas ke label kata/huruf.

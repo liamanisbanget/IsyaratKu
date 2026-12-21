@@ -1,0 +1,35 @@
+# Python & Environment
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.venv/
+venv/
+env/
+.env
+.env.*
+
+# IDE & OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.log
+
+# Data runtime & keamanan (otomatis dibuat ulang oleh server)
+data/admin.json
+data/history.json
+data/settings.json
+
+# Bahan mentah training berukuran besar (model terlatih sudah ada di models/isyarat_model.pkl)
+data/videos/
+data/roboflow_bisindo/
+data/*.csv
+dataset/*/
+
+# Build output statis Vercel
+public/
+.vercel/
+
+# Folder internal agent
+.agents/

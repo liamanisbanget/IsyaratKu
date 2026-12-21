@@ -1,0 +1,29 @@
+.git/
+.gitignore
+.vercel/
+.vercelignore
+public/
+vercel.json
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+.env.*
+.vscode/
+.idea/
+.agents/
+
+# Data runtime & bahan mentah training yang tidak diperlukan saat serving
+data/admin.json
+data/history.json
+data/settings.json
+data/videos/
+data/roboflow_bisindo/
+data/*.csv
+dataset/*/
+
+# Dokumentasi non-runtime
+prd_isyaratku_product_requirements_document.md
+design.md
+AGENTS.md

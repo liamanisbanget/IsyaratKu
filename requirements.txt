@@ -1,0 +1,14 @@
+fastapi>=0.115.0
+uvicorn[standard]>=0.30.0
+pydantic>=2.7.0
+jinja2>=3.1.4
+python-multipart>=0.0.9
+numpy>=1.26.0,<2.0.0
+opencv-python-headless>=4.9.0
+mediapipe>=0.10.14
+websockets>=12.0
+scikit-learn>=1.8.0,<2.0.0
+joblib>=1.4.0
+
+# Opsional — aktifkan hanya jika memakai model Keras / TensorFlow (.h5 / .keras / .tflite):
+# tensorflow>=2.16.0

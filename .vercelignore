@@ -1,0 +1,19 @@
+# Kecualikan file backend Python & model ML berat dari bundle deployment Vercel
+# (Vercel hanya menghosting frontend statis + aset di static/, sedangkan backend AI jalan di Hugging Face Spaces / Railway)
+.git
+.github
+.agents
+__pycache__
+*.pyc
+core/
+data/
+dataset/
+models/
+main.py
+Dockerfile
+.dockerignore
+requirements.txt
+scripts/*.py
+prd_isyaratku_product_requirements_document.md
+design.md
+AGENTS.md
