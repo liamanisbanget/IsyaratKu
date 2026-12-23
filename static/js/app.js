@@ -870,8 +870,14 @@
       sec.classList.toggle('hidden', sec.id !== `page-${validRoute}`);
     });
 
-    document.querySelectorAll('.nav-item').forEach((link) => {
-      link.classList.toggle('active', link.dataset.route === validRoute);
+    document.querySelectorAll('.nav-item, .mobile-nav-item').forEach((link) => {
+      const isActive = link.dataset.route === validRoute;
+      link.classList.toggle('active', isActive);
+      if (isActive) {
+        link.setAttribute('aria-current', 'page');
+      } else {
+        link.removeAttribute('aria-current');
+      }
     });
 
     const mobileTitle = document.getElementById('mobile-page-title');
@@ -2165,7 +2171,7 @@
           <button
             type="button"
             data-jump-letter="${ltr}"
-            class="flex h-8 w-8 shrink-0 items-center justify-center rounded-[8px] border border-[#A7BCBD]/40 bg-[#F9FAF7] font-heading text-xs font-bold text-[#4A5D60] transition hover:border-[#6BB1AD] hover:bg-[#2D7A76] hover:text-white"
+            class="flex h-11 w-11 shrink-0 items-center justify-center rounded-[10px] border border-[#A7BCBD]/40 bg-[#F9FAF7] font-heading text-sm font-bold text-[#4A5D60] transition hover:border-[#6BB1AD] hover:bg-[#2D7A76] hover:text-white sm:h-8 sm:w-8 sm:rounded-[8px] sm:text-xs"
             title="Buka panduan Huruf ${ltr}"
           >${ltr}</button>
         `
@@ -2241,61 +2247,61 @@
               ${buildDictionaryVisual(item, false)}
             </div>
 
-            <!-- Konten Kartu: Metadata Pastel + Judul + Aksi Audio Sejajar Rapi -->
-            <div class="flex flex-1 flex-col p-4">
+            <!-- Konten Kartu: Metadata Pastel + Judul + Aksi Audio (>= 44px touch target di mobile) -->
+            <div class="flex flex-1 flex-col p-3.5 sm:p-4">
               <div class="mb-2 flex flex-wrap items-center gap-1.5">
-                <span class="rounded-full px-2 py-0.5 text-[10px] font-semibold ${systemBadgeClass}">
+                <span class="rounded-full px-2 py-0.5 text-[11px] font-semibold sm:text-[10px] ${systemBadgeClass}">
                   ${escapeHtml(item.system)}
                 </span>
                 ${
                   aiReady
-                    ? '<span class="inline-flex items-center gap-1 rounded-full bg-[#ECF5F4] px-2 py-0.5 text-[10px] font-semibold text-[#2D7A76]"><span class="h-1.5 w-1.5 rounded-full bg-[#10B981]"></span>AI</span>'
+                    ? '<span class="inline-flex items-center gap-1 rounded-full bg-[#ECF5F4] px-2 py-0.5 text-[11px] font-semibold text-[#2D7A76] sm:text-[10px]"><span class="h-1.5 w-1.5 rounded-full bg-[#10B981]"></span>AI</span>'
                     : ''
                 }
                 ${
                   item.hands
-                    ? `<span class="ml-auto text-[11px] font-medium text-[#6E8184]">${escapeHtml(item.hands)}</span>`
+                    ? `<span class="ml-auto text-xs font-medium text-[#6E8184] sm:text-[11px]">${escapeHtml(item.hands)}</span>`
                     : ''
                 }
               </div>
 
               <div class="flex items-center justify-between gap-2">
-                <h3 class="font-heading truncate text-[15px] font-bold text-[#1E2F32] transition group-hover:text-[#2D7A76]">${escapeHtml(item.word)}</h3>
-                <div class="flex shrink-0 items-center gap-1">
+                <h3 class="font-heading truncate text-base font-bold text-[#1E2F32] transition group-hover:text-[#2D7A76] sm:text-[15px]">${escapeHtml(item.word)}</h3>
+                <div class="flex shrink-0 items-center gap-1.5 sm:gap-1">
                   ${
                     state.isAdmin
                       ? `<button
                           type="button"
                           data-dict-quick-upload="${escapeHtml(item.id)}"
-                          class="flex h-8 w-8 items-center justify-center rounded-full border border-[#A7BCBD]/40 bg-[#F9FAF7] text-[#B84562] transition hover:border-[#E5A9A9] hover:bg-[#FBF1F1]"
+                          class="flex h-11 w-11 items-center justify-center rounded-full border border-[#A7BCBD]/40 bg-[#F9FAF7] text-[#B84562] transition hover:border-[#E5A9A9] hover:bg-[#FBF1F1] sm:h-8 sm:w-8"
                           title="Unggah foto / video ${escapeHtml(item.word)} (Admin)"
                           aria-label="Unggah foto atau video ${escapeHtml(item.word)}"
                         >
-                          <i data-lucide="image-plus" class="h-3.5 w-3.5"></i>
+                          <i data-lucide="image-plus" class="h-4 w-4 sm:h-3.5 sm:w-3.5"></i>
                         </button>`
                       : ''
                   }
                   <button
                     type="button"
                     data-dict-quick-speak="${escapeHtml(item.speakWord || item.word)}"
-                    class="flex h-8 w-8 items-center justify-center rounded-full border border-[#A7BCBD]/40 bg-[#F9FAF7] text-[#4A5D60] transition hover:border-[#6BB1AD] hover:bg-[#ECF5F4] hover:text-[#2D7A76]"
+                    class="flex h-11 w-11 items-center justify-center rounded-full border border-[#A7BCBD]/40 bg-[#F9FAF7] text-[#4A5D60] transition hover:border-[#6BB1AD] hover:bg-[#ECF5F4] hover:text-[#2D7A76] sm:h-8 sm:w-8"
                     title="Dengarkan pengucapan ${escapeHtml(item.word)}"
                     aria-label="Dengarkan pengucapan ${escapeHtml(item.word)}"
                   >
-                    <i data-lucide="volume-2" class="h-3.5 w-3.5"></i>
+                    <i data-lucide="volume-2" class="h-4 w-4 sm:h-3.5 sm:w-3.5"></i>
                   </button>
                 </div>
               </div>
 
-              <p class="mt-1.5 line-clamp-2 flex-1 text-xs leading-relaxed text-[#6E8184]">${escapeHtml(item.shortDesc)}</p>
+              <p class="mt-1.5 line-clamp-2 flex-1 text-sm leading-relaxed text-[#6E8184] sm:text-xs">${escapeHtml(item.shortDesc)}</p>
 
               <button
                 type="button"
                 data-dict-open="${escapeHtml(item.id)}"
-                class="mt-3 flex w-full items-center justify-between border-t border-[#A7BCBD]/40 pt-2.5 text-left text-xs font-semibold text-[#2D7A76] transition hover:text-[#23615E]"
+                class="mt-3 flex min-h-[44px] w-full items-center justify-between border-t border-[#A7BCBD]/40 pt-2.5 text-left text-sm font-semibold text-[#2D7A76] transition hover:text-[#23615E] sm:min-h-0 sm:text-xs"
               >
                 <span>Lihat panduan lengkap</span>
-                <i data-lucide="arrow-right" class="h-3.5 w-3.5 transition group-hover:translate-x-0.5"></i>
+                <i data-lucide="arrow-right" class="h-4 w-4 transition group-hover:translate-x-0.5 sm:h-3.5 sm:w-3.5"></i>
               </button>
             </div>
           </article>
@@ -2588,6 +2594,12 @@
     const sidebarBadge = document.getElementById('sidebar-history-badge');
     if (sidebarBadge) sidebarBadge.textContent = String(state.history.length);
 
+    const mobileBottomBadge = document.getElementById('mobile-bottom-history-badge');
+    if (mobileBottomBadge) {
+      mobileBottomBadge.textContent = state.history.length > 99 ? '99+' : String(state.history.length);
+      mobileBottomBadge.classList.toggle('hidden', state.history.length === 0);
+    }
+
     // Status tombol header Riwayat (disabled ketika jumlah riwayat 0)
     const isHistoryEmpty = state.history.length === 0;
     const exportBtn = document.getElementById('btn-export-csv');
@@ -2647,31 +2659,31 @@
                   type="button"
                   data-history-action="speak"
                   data-id="${escapeHtml(item.id)}"
-                  class="inline-flex items-center gap-1.5 rounded-[10px] border border-[#A7BCBD]/40 bg-[#F9FAF7] px-3 py-2 text-xs font-semibold text-[#4A5D60] transition hover:border-[#6BB1AD] hover:bg-[#ECF5F4] hover:text-[#2D7A76]"
+                  class="inline-flex min-h-[44px] min-w-[44px] flex-1 items-center justify-center gap-1.5 rounded-[12px] border border-[#A7BCBD]/40 bg-[#F9FAF7] px-3 py-2 text-sm font-semibold text-[#4A5D60] transition hover:border-[#6BB1AD] hover:bg-[#ECF5F4] hover:text-[#2D7A76] sm:min-h-0 sm:min-w-0 sm:flex-none sm:rounded-[10px] sm:text-xs"
                   title="Putar Suara"
                 >
-                  <i data-lucide="volume-2" class="h-3.5 w-3.5"></i>
-                  <span class="hidden sm:inline">Suara</span>
+                  <i data-lucide="volume-2" class="h-4 w-4 sm:h-3.5 sm:w-3.5"></i>
+                  <span>Suara</span>
                 </button>
                 <button
                   type="button"
                   data-history-action="copy"
                   data-id="${escapeHtml(item.id)}"
-                  class="inline-flex items-center gap-1.5 rounded-[10px] border border-[#A7BCBD]/40 bg-[#F9FAF7] px-3 py-2 text-xs font-semibold text-[#4A5D60] transition hover:border-[#6BB1AD] hover:bg-[#ECF5F4] hover:text-[#2D7A76]"
+                  class="inline-flex min-h-[44px] min-w-[44px] flex-1 items-center justify-center gap-1.5 rounded-[12px] border border-[#A7BCBD]/40 bg-[#F9FAF7] px-3 py-2 text-sm font-semibold text-[#4A5D60] transition hover:border-[#6BB1AD] hover:bg-[#ECF5F4] hover:text-[#2D7A76] sm:min-h-0 sm:min-w-0 sm:flex-none sm:rounded-[10px] sm:text-xs"
                   title="Salin Teks"
                 >
-                  <i data-lucide="copy" class="h-3.5 w-3.5"></i>
-                  <span class="hidden sm:inline">Salin</span>
+                  <i data-lucide="copy" class="h-4 w-4 sm:h-3.5 sm:w-3.5"></i>
+                  <span>Salin</span>
                 </button>
                 <button
                   type="button"
                   data-history-action="delete"
                   data-id="${escapeHtml(item.id)}"
-                  class="inline-flex items-center justify-center rounded-[10px] border border-[#A7BCBD]/40 bg-[#F9FAF7] p-2 text-[#6E8184] transition hover:border-red-200 hover:bg-[#FBF1F1] hover:text-[#B84562]"
+                  class="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-[12px] border border-[#A7BCBD]/40 bg-[#F9FAF7] text-[#6E8184] transition hover:border-red-200 hover:bg-[#FBF1F1] hover:text-[#B84562] sm:h-auto sm:w-auto sm:rounded-[10px] sm:p-2"
                   title="Hapus Item"
                   aria-label="Hapus item riwayat"
                 >
-                  <i data-lucide="trash-2" class="h-3.5 w-3.5"></i>
+                  <i data-lucide="trash-2" class="h-4 w-4 sm:h-3.5 sm:w-3.5"></i>
                 </button>
               </div>
             </div>
@@ -3086,8 +3098,8 @@
     document.getElementById('sidebar-close-btn')?.addEventListener('click', closeMobileSidebar);
     document.getElementById('sidebar-backdrop')?.addEventListener('click', closeMobileSidebar);
 
-    // Navigasi SPA via klik link & tombol CTA
-    document.querySelectorAll('.nav-item').forEach((link) => {
+    // Navigasi SPA via klik link sidebar, bottom nav mobile, & tombol CTA
+    document.querySelectorAll('.nav-item, .mobile-nav-item').forEach((link) => {
       link.addEventListener('click', (e) => {
         e.preventDefault();
         navigateTo(link.dataset.route);

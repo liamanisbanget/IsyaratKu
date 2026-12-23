@@ -2,7 +2,7 @@
 <html lang="id">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <title>IsyaratKu — Penerjemah Bahasa Isyarat Indonesia (BISINDO &amp; SIBI)</title>
   <link rel="icon" type="image/png" href="/static/images/favicon.png?v={{ asset_v | default(1) }}" />
 
@@ -58,7 +58,7 @@
   <!-- Coastal Pastel Design System CSS -->
   <link rel="stylesheet" href="/static/css/custom.css?v={{ asset_v | default(1) }}" />
 </head>
-<body class="bg-[#F9FAF7] text-[#1E2F32] antialiased selection:bg-[#ECF5F4] selection:text-[#2D7A76]">
+<body class="overflow-x-hidden bg-[#F9FAF7] text-[#1E2F32] antialiased selection:bg-[#ECF5F4] selection:text-[#2D7A76]">
 
   <!-- Backdrop Drawer Mobile -->
   <div
@@ -93,10 +93,10 @@
       <button
         id="sidebar-close-btn"
         type="button"
-        class="rounded-[10px] p-1.5 text-[#6E8184] transition hover:bg-[#F9FAF7] hover:text-[#1E2F32] lg:hidden"
+        class="inline-flex h-11 w-11 items-center justify-center rounded-[12px] text-[#6E8184] transition hover:bg-[#F9FAF7] hover:text-[#1E2F32] lg:hidden"
         aria-label="Tutup navigasi"
       >
-        <i data-lucide="x" class="h-[18px] w-[18px]"></i>
+        <i data-lucide="x" class="h-5 w-5"></i>
       </button>
     </div>
 
@@ -214,18 +214,18 @@
   <!-- ====================================================================== -->
   <!-- KONTEN UTAMA & TOPBAR KONTEKSTUAL                                      -->
   <!-- ====================================================================== -->
-  <div class="flex min-h-screen flex-col lg:pl-64">
-    <header class="sticky top-0 z-20 flex h-14 items-center justify-between border-b border-[#A7BCBD]/30 bg-white/95 px-4 sm:px-6 lg:px-8">
-      <div class="flex items-center gap-3">
+  <div class="flex min-h-screen w-full max-w-full flex-col overflow-x-hidden lg:pl-64">
+    <header class="sticky top-0 z-20 flex h-14 items-center justify-between border-b border-[#A7BCBD]/30 bg-white/95 px-3.5 sm:px-6 lg:px-8">
+      <div class="flex items-center gap-2.5">
         <button
           id="sidebar-open-btn"
           type="button"
-          class="inline-flex items-center justify-center rounded-[10px] border border-[#A7BCBD]/40 bg-white p-2 text-[#1E2F32] transition hover:bg-[#F9FAF7] lg:hidden"
+          class="inline-flex h-11 w-11 items-center justify-center rounded-[12px] border border-[#A7BCBD]/40 bg-white text-[#1E2F32] transition hover:bg-[#F9FAF7] lg:hidden"
           aria-label="Buka navigasi"
           aria-controls="app-sidebar"
           aria-expanded="false"
         >
-          <i data-lucide="menu" class="h-[18px] w-[18px]"></i>
+          <i data-lucide="menu" class="h-5 w-5"></i>
         </button>
         <div class="flex items-center gap-2">
           <img
@@ -261,12 +261,12 @@
       </div>
     </header>
 
-    <main class="mx-auto w-full max-w-[1280px] flex-1 px-4 py-6 sm:px-6 lg:px-8 lg:py-8">
+    <main class="mx-auto w-full max-w-[1280px] flex-1 px-3.5 pb-24 pt-4 sm:px-6 sm:pt-6 lg:px-8 lg:py-8">
 
       <!-- ============================================================== -->
       <!-- HALAMAN 1: BERANDA (#beranda) — EDITORIAL PETA INDONESIA       -->
       <!-- ============================================================== -->
-      <section id="page-beranda" class="spa-page space-y-6">
+      <section id="page-beranda" class="spa-page space-y-5 sm:space-y-6">
         <!-- Hero Section Editorial 2 Kolom (Whitespace Lega + Peta Indonesia Dot-Matrix & Pin Foto) -->
         <div class="editorial-card relative overflow-hidden">
           <!-- Garis Kurva Dekoratif Halus di Tepi Kanan (Terinspirasi Flourish Referensi 1) -->
@@ -288,13 +288,13 @@
 
           <div class="grid grid-cols-1 items-center lg:grid-cols-12">
             <!-- Sisi Teks (5/12): Tipografi Editorial Bersih & CTA -->
-            <div class="flex flex-col justify-center gap-6 p-6 sm:p-8 lg:col-span-5 lg:p-10">
-              <div class="space-y-4">
-                <p class="text-[11px] font-bold uppercase tracking-[0.16em] text-[#2D7A76]">
+            <div class="flex flex-col justify-center gap-5 p-4 sm:gap-6 sm:p-8 lg:col-span-5 lg:p-10">
+              <div class="space-y-3 sm:space-y-4">
+                <p class="text-xs font-bold uppercase tracking-[0.14em] text-[#2D7A76]">
                   BISINDO &amp; SIBI • INKLUSIF
                 </p>
 
-                <h1 class="font-heading text-[2rem] font-extrabold leading-[1.12] tracking-[-0.03em] text-[#1E2F32] sm:text-[2.45rem]">
+                <h1 class="font-heading text-[1.75rem] font-extrabold leading-[1.15] tracking-[-0.03em] text-[#1E2F32] sm:text-[2.45rem]">
                   Isyarat, Teks, Suara —
                   <span class="relative inline-block text-[#2D7A76]">
                     Semua Jadi Satu.
@@ -304,16 +304,16 @@
                   </span>
                 </h1>
 
-                <p class="text-[15px] leading-relaxed text-[#4A5D60]">
+                <p class="text-sm leading-relaxed text-[#4A5D60] sm:text-[15px]">
                   Halo, <span id="hero-user-name" class="font-semibold text-[#1E2F32]">Pengguna IsyaratKu</span>. Jembatani setiap gerakan tangan menjadi teks dan suara Bahasa Indonesia secara langsung melalui kamera Anda.
                 </p>
               </div>
 
-              <div class="flex flex-wrap items-center gap-3">
+              <div class="flex flex-col gap-2.5 sm:flex-row sm:flex-wrap sm:items-center sm:gap-3">
                 <button
                   type="button"
                   data-nav-target="penerjemah"
-                  class="inline-flex items-center gap-2 rounded-[12px] bg-[#2D7A76] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#23615E]"
+                  class="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-[12px] bg-[#2D7A76] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#23615E] sm:w-auto"
                 >
                   <i data-lucide="camera" class="h-4 w-4"></i>
                   <span>Mulai Penerjemahan</span>
@@ -322,7 +322,7 @@
                 <button
                   type="button"
                   data-nav-target="kamus"
-                  class="inline-flex items-center gap-2 rounded-[12px] border border-[#A7BCBD]/55 bg-white px-5 py-3 text-sm font-semibold text-[#1E2F32] transition hover:border-[#6BB1AD] hover:bg-[#ECF5F4] hover:text-[#2D7A76]"
+                  class="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-[12px] border border-[#A7BCBD]/55 bg-white px-5 py-3 text-sm font-semibold text-[#1E2F32] transition hover:border-[#6BB1AD] hover:bg-[#ECF5F4] hover:text-[#2D7A76] sm:w-auto"
                 >
                   <i data-lucide="book-open" class="h-4 w-4 text-[#2D7A76]"></i>
                   <span>Jelajahi Kamus Isyarat</span>
@@ -331,20 +331,20 @@
             </div>
 
             <!-- Sisi Visual (7/12): Peta Titik-Titik Indonesia + 4 Pin Foto Lingkaran Mengambang (H · A · L · O) -->
-            <div class="relative border-t border-[#A7BCBD]/25 bg-[#F4F3E8]/55 p-5 sm:p-7 lg:col-span-7 lg:border-l lg:border-t-0 lg:p-8">
-              <div class="mb-3 flex items-center justify-between gap-2">
+            <div class="relative border-t border-[#A7BCBD]/25 bg-[#F4F3E8]/55 p-4 sm:p-7 lg:col-span-7 lg:border-l lg:border-t-0 lg:p-8">
+              <div class="mb-3 flex flex-wrap items-center justify-between gap-2">
                 <div class="flex items-center gap-2">
-                  <span class="font-heading text-xs font-bold uppercase tracking-[0.12em] text-[#1E2F32]">Ejaan BISINDO Nusantara</span>
+                  <span class="font-heading text-xs font-bold uppercase tracking-[0.1em] text-[#1E2F32]">Ejaan BISINDO Nusantara</span>
                   <span class="font-mono-tabular text-xs font-semibold tracking-widest text-[#2D7A76]">H · A · L · O</span>
                 </div>
-                <span class="inline-flex items-center gap-1.5 rounded-full bg-[#FBF1F1] px-2.5 py-0.5 text-[11px] font-semibold text-[#B84562]">
+                <span class="inline-flex items-center gap-1.5 rounded-full bg-[#FBF1F1] px-2.5 py-0.5 text-xs font-semibold text-[#B84562]">
                   <span class="h-1.5 w-1.5 rounded-full bg-[#E6748E]"></span>
                   <span>Foto asli</span>
                 </span>
               </div>
 
-              <!-- Kanvas Peta Indonesia Dot-Matrix + Pin Foto Mengambang -->
-              <div class="relative mx-auto h-[270px] w-full max-w-[600px] sm:h-[310px]">
+              <!-- Kanvas Peta Indonesia Dot-Matrix + Pin Foto (Grid 2x2 rapi di Mobile <640px, Pin Mengambang di >=640px) -->
+              <div class="relative mx-auto grid w-full max-w-[600px] grid-cols-2 gap-3 py-2 sm:block sm:h-[310px] sm:py-0">
                 <!-- Siluet Peta Indonesia Bergaya Dot-Matrix SVG (#A7BCBD opacity ~45%) -->
                 <svg
                   aria-hidden="true"
@@ -413,12 +413,12 @@
                   type="button"
                   data-nav-target="kamus"
                   aria-label="Pelajari huruf H pada Kamus Isyarat"
-                  class="map-pin-btn group absolute left-[4%] top-[8%] flex flex-col items-center sm:left-[7%] sm:top-[10%]"
+                  class="map-pin-btn group relative z-10 flex min-h-[44px] flex-col items-center justify-center sm:absolute sm:left-[7%] sm:top-[10%]"
                 >
-                  <div class="map-pin-photo h-16 w-16 overflow-hidden rounded-full bg-white sm:h-20 sm:w-20">
+                  <div class="map-pin-photo h-[72px] w-[72px] overflow-hidden rounded-full bg-white sm:h-20 sm:w-20">
                     <img src="/static/images/kamus/h.jpg" alt="Peragaan isyarat BISINDO huruf H" class="h-full w-full object-cover object-center" loading="eager" />
                   </div>
-                  <span class="mt-1.5 rounded-full border border-[#A7BCBD]/45 bg-white/95 px-2.5 py-0.5 text-[11px] font-semibold text-[#1E2F32] group-hover:border-[#6BB1AD] group-hover:text-[#2D7A76]">
+                  <span class="mt-1.5 rounded-full border border-[#A7BCBD]/45 bg-white/95 px-2.5 py-0.5 text-xs font-semibold text-[#1E2F32] group-hover:border-[#6BB1AD] group-hover:text-[#2D7A76]">
                     H <span class="font-normal text-[#6E8184]">• 2 Tangan</span>
                   </span>
                   <span class="mt-1 h-2 w-2 rounded-full bg-[#E6748E]" aria-hidden="true"></span>
@@ -429,12 +429,12 @@
                   type="button"
                   data-nav-target="kamus"
                   aria-label="Pelajari huruf A pada Kamus Isyarat"
-                  class="map-pin-btn group absolute bottom-[5%] left-[25%] flex flex-col items-center sm:bottom-[6%] sm:left-[28%]"
+                  class="map-pin-btn group relative z-10 flex min-h-[44px] flex-col items-center justify-center sm:absolute sm:bottom-[6%] sm:left-[28%]"
                 >
-                  <div class="map-pin-photo h-16 w-16 overflow-hidden rounded-full bg-white sm:h-20 sm:w-20">
+                  <div class="map-pin-photo h-[72px] w-[72px] overflow-hidden rounded-full bg-white sm:h-20 sm:w-20">
                     <img src="/static/images/kamus/a.jpg" alt="Peragaan isyarat BISINDO huruf A" class="h-full w-full object-cover object-center" loading="eager" />
                   </div>
-                  <span class="mt-1.5 rounded-full border border-[#A7BCBD]/45 bg-white/95 px-2.5 py-0.5 text-[11px] font-semibold text-[#1E2F32] group-hover:border-[#6BB1AD] group-hover:text-[#2D7A76]">
+                  <span class="mt-1.5 rounded-full border border-[#A7BCBD]/45 bg-white/95 px-2.5 py-0.5 text-xs font-semibold text-[#1E2F32] group-hover:border-[#6BB1AD] group-hover:text-[#2D7A76]">
                     A <span class="font-normal text-[#6E8184]">• 2 Tangan</span>
                   </span>
                   <span class="mt-1 h-2 w-2 rounded-full bg-[#E6748E]" aria-hidden="true"></span>
@@ -445,12 +445,12 @@
                   type="button"
                   data-nav-target="kamus"
                   aria-label="Pelajari huruf L pada Kamus Isyarat"
-                  class="map-pin-btn group absolute right-[24%] top-[6%] flex flex-col items-center sm:right-[26%] sm:top-[8%]"
+                  class="map-pin-btn group relative z-10 flex min-h-[44px] flex-col items-center justify-center sm:absolute sm:right-[26%] sm:top-[8%]"
                 >
-                  <div class="map-pin-photo h-16 w-16 overflow-hidden rounded-full bg-white sm:h-20 sm:w-20">
+                  <div class="map-pin-photo h-[72px] w-[72px] overflow-hidden rounded-full bg-white sm:h-20 sm:w-20">
                     <img src="/static/images/kamus/l.jpg" alt="Peragaan isyarat BISINDO huruf L" class="h-full w-full object-cover object-center" loading="eager" />
                   </div>
-                  <span class="mt-1.5 rounded-full border border-[#A7BCBD]/45 bg-white/95 px-2.5 py-0.5 text-[11px] font-semibold text-[#1E2F32] group-hover:border-[#6BB1AD] group-hover:text-[#2D7A76]">
+                  <span class="mt-1.5 rounded-full border border-[#A7BCBD]/45 bg-white/95 px-2.5 py-0.5 text-xs font-semibold text-[#1E2F32] group-hover:border-[#6BB1AD] group-hover:text-[#2D7A76]">
                     L <span class="font-normal text-[#6E8184]">• 1 Tangan</span>
                   </span>
                   <span class="mt-1 h-2 w-2 rounded-full bg-[#E6748E]" aria-hidden="true"></span>
@@ -461,12 +461,12 @@
                   type="button"
                   data-nav-target="kamus"
                   aria-label="Pelajari huruf O pada Kamus Isyarat"
-                  class="map-pin-btn group absolute bottom-[8%] right-[3%] flex flex-col items-center sm:bottom-[10%] sm:right-[5%]"
+                  class="map-pin-btn group relative z-10 flex min-h-[44px] flex-col items-center justify-center sm:absolute sm:bottom-[10%] sm:right-[5%]"
                 >
-                  <div class="map-pin-photo h-16 w-16 overflow-hidden rounded-full bg-white sm:h-20 sm:w-20">
+                  <div class="map-pin-photo h-[72px] w-[72px] overflow-hidden rounded-full bg-white sm:h-20 sm:w-20">
                     <img src="/static/images/kamus/o.jpg" alt="Peragaan isyarat BISINDO huruf O" class="h-full w-full object-cover object-center" loading="eager" />
                   </div>
-                  <span class="mt-1.5 rounded-full border border-[#A7BCBD]/45 bg-white/95 px-2.5 py-0.5 text-[11px] font-semibold text-[#1E2F32] group-hover:border-[#6BB1AD] group-hover:text-[#2D7A76]">
+                  <span class="mt-1.5 rounded-full border border-[#A7BCBD]/45 bg-white/95 px-2.5 py-0.5 text-xs font-semibold text-[#1E2F32] group-hover:border-[#6BB1AD] group-hover:text-[#2D7A76]">
                     O <span class="font-normal text-[#6E8184]">• 1 Tangan</span>
                   </span>
                   <span class="mt-1 h-2 w-2 rounded-full bg-[#E6748E]" aria-hidden="true"></span>
@@ -474,12 +474,12 @@
               </div>
 
               <!-- Footer Visual Map -->
-              <div class="mt-2 flex items-center justify-between border-t border-[#A7BCBD]/30 pt-3 text-xs text-[#6E8184]">
-                <span>Klik pin foto untuk menjelajahi 46 kosakata Kamus</span>
+              <div class="mt-2 flex flex-wrap items-center justify-between gap-2 border-t border-[#A7BCBD]/30 pt-3 text-xs text-[#6E8184] sm:text-xs">
+                <span>Ketuk pin foto untuk membuka 46 kosakata Kamus</span>
                 <button
                   type="button"
                   data-nav-target="kamus"
-                  class="inline-flex items-center gap-1 font-semibold text-[#2D7A76] transition hover:text-[#23615E]"
+                  class="inline-flex min-h-[44px] items-center gap-1 font-semibold text-[#2D7A76] transition hover:text-[#23615E] sm:min-h-0"
                 >
                   <span>Buka kamus</span>
                   <i data-lucide="arrow-up-right" class="h-3.5 w-3.5"></i>
@@ -488,116 +488,116 @@
             </div>
           </div>
 
-          <!-- Strip 3 Keunggulan Ringkas (Ritme Editorial Airy Referensi 1, Bebas Jargon Teknis) -->
-          <div class="grid grid-cols-1 gap-4 border-t border-[#A7BCBD]/30 bg-white px-6 py-4 sm:px-8 md:grid-cols-3 lg:px-10">
+          <!-- Strip 3 Keunggulan Ringkas (Tipografi >=14px di mobile) -->
+          <div class="grid grid-cols-1 gap-3.5 border-t border-[#A7BCBD]/30 bg-white px-4 py-4 sm:gap-4 sm:px-8 md:grid-cols-3 lg:px-10">
             <div class="flex items-center gap-3">
-              <div class="flex h-8 w-8 shrink-0 items-center justify-center rounded-[10px] bg-[#ECF5F4] text-[#2D7A76]">
+              <div class="flex h-9 w-9 shrink-0 items-center justify-center rounded-[10px] bg-[#ECF5F4] text-[#2D7A76]">
                 <i data-lucide="hand" class="h-4 w-4"></i>
               </div>
-              <p class="text-xs font-medium text-[#4A5D60]">Deteksi tangan real-time BISINDO &amp; SIBI</p>
+              <p class="text-sm font-medium text-[#4A5D60] sm:text-xs">Deteksi tangan real-time BISINDO &amp; SIBI</p>
             </div>
             <div class="flex items-center gap-3">
-              <div class="flex h-8 w-8 shrink-0 items-center justify-center rounded-[10px] bg-[#F4F3E8] text-[#2D7A76]">
+              <div class="flex h-9 w-9 shrink-0 items-center justify-center rounded-[10px] bg-[#F4F3E8] text-[#2D7A76]">
                 <i data-lucide="volume-2" class="h-4 w-4"></i>
               </div>
-              <p class="text-xs font-medium text-[#4A5D60]">Terjemahan teks &amp; suara Bahasa Indonesia</p>
+              <p class="text-sm font-medium text-[#4A5D60] sm:text-xs">Terjemahan teks &amp; suara Bahasa Indonesia</p>
             </div>
             <div class="flex items-center gap-3">
-              <div class="flex h-8 w-8 shrink-0 items-center justify-center rounded-[10px] bg-[#FBF1F1] text-[#B84562]">
+              <div class="flex h-9 w-9 shrink-0 items-center justify-center rounded-[10px] bg-[#FBF1F1] text-[#B84562]">
                 <i data-lucide="book-marked" class="h-4 w-4"></i>
               </div>
-              <p class="text-xs font-medium text-[#4A5D60]">46 panduan visual siap dipelajari</p>
+              <p class="text-sm font-medium text-[#4A5D60] sm:text-xs">46 panduan visual siap dipelajari</p>
             </div>
           </div>
         </div>
 
-        <!-- Ringkasan Metrik: 1 Baris × 4 Kolom Ringan & Seragam -->
-        <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
-          <div class="editorial-card editorial-card-interactive p-5">
-            <div class="flex items-center justify-between gap-3">
-              <span class="text-xs font-semibold text-[#6E8184]">Riwayat Tersimpan</span>
+        <!-- Ringkasan Metrik: 2x2 Kompak di Mobile, 1x4 di Desktop -->
+        <div class="grid grid-cols-2 gap-3 sm:gap-4 xl:grid-cols-4">
+          <div class="editorial-card editorial-card-interactive p-4 sm:p-5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-semibold text-[#6E8184]">Riwayat</span>
               <div class="flex h-9 w-9 shrink-0 items-center justify-center rounded-[12px] bg-[#ECF5F4] text-[#2D7A76]">
                 <i data-lucide="message-square-text" class="h-[18px] w-[18px]"></i>
               </div>
             </div>
-            <p id="stat-total-history" class="font-heading font-mono-tabular mt-2.5 text-2xl font-extrabold tracking-[-0.02em] text-[#1E2F32]">0</p>
-            <p class="mt-0.5 text-xs text-[#6E8184]">Catatan terjemahan Anda</p>
+            <p id="stat-total-history" class="font-heading font-mono-tabular mt-2 text-2xl font-extrabold tracking-[-0.02em] text-[#1E2F32]">0</p>
+            <p class="mt-0.5 text-xs text-[#6E8184]">Catatan tersimpan</p>
           </div>
 
-          <div class="editorial-card editorial-card-interactive p-5">
-            <div class="flex items-center justify-between gap-3">
-              <span class="text-xs font-semibold text-[#6E8184]">Kosakata Kamus</span>
+          <div class="editorial-card editorial-card-interactive p-4 sm:p-5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-semibold text-[#6E8184]">Kamus</span>
               <div class="flex h-9 w-9 shrink-0 items-center justify-center rounded-[12px] bg-[#F4F3E8] text-[#2D7A76]">
                 <i data-lucide="book-open" class="h-[18px] w-[18px]"></i>
               </div>
             </div>
-            <p id="stat-total-dictionary" class="font-heading font-mono-tabular mt-2.5 text-2xl font-extrabold tracking-[-0.02em] text-[#1E2F32]">46</p>
-            <p class="mt-0.5 text-xs text-[#6E8184]">Abjad A–Z, angka &amp; sapaan</p>
+            <p id="stat-total-dictionary" class="font-heading font-mono-tabular mt-2 text-2xl font-extrabold tracking-[-0.02em] text-[#1E2F32]">46</p>
+            <p class="mt-0.5 text-xs text-[#6E8184]">A–Z, angka &amp; sapaan</p>
           </div>
 
-          <div class="editorial-card editorial-card-interactive p-5">
-            <div class="flex items-center justify-between gap-3">
-              <span class="text-xs font-semibold text-[#6E8184]">Mode Bahasa</span>
+          <div class="editorial-card editorial-card-interactive p-4 sm:p-5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-semibold text-[#6E8184]">Mode Aktif</span>
               <div class="flex h-9 w-9 shrink-0 items-center justify-center rounded-[12px] bg-[#ECF5F4] text-[#2D7A76]">
                 <i data-lucide="languages" class="h-[18px] w-[18px]"></i>
               </div>
             </div>
-            <p id="stat-active-mode" class="font-heading mt-2.5 text-2xl font-extrabold tracking-[-0.02em] text-[#1E2F32]">BISINDO</p>
-            <p class="mt-0.5 text-xs text-[#6E8184]">Dapat diganti di Penerjemah</p>
+            <p id="stat-active-mode" class="font-heading mt-2 text-xl font-extrabold tracking-[-0.02em] text-[#1E2F32] sm:text-2xl">BISINDO</p>
+            <p class="mt-0.5 text-xs text-[#6E8184]">Ganti di Penerjemah</p>
           </div>
 
-          <div class="editorial-card editorial-card-interactive p-5">
-            <div class="flex items-center justify-between gap-3">
-              <span class="text-xs font-semibold text-[#6E8184]">Status Model</span>
+          <div class="editorial-card editorial-card-interactive p-4 sm:p-5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-semibold text-[#6E8184]">Model AI</span>
               <div id="stat-model-icon-wrap" class="flex h-9 w-9 shrink-0 items-center justify-center rounded-[12px] bg-[#F4F3E8] text-[#2D7A76]">
                 <i data-lucide="cpu" class="h-[18px] w-[18px]"></i>
               </div>
             </div>
-            <p id="stat-model-status" class="font-heading mt-2.5 text-lg font-bold text-[#2D7A76]">Siap digunakan</p>
-            <p id="stat-model-subtext" class="mt-0.5 text-xs text-[#6E8184]">Deteksi isyarat real-time aktif</p>
+            <p id="stat-model-status" class="font-heading mt-2 text-base font-bold text-[#2D7A76] sm:text-lg">Siap digunakan</p>
+            <p id="stat-model-subtext" class="mt-0.5 text-xs text-[#6E8184]">Deteksi aktif</p>
           </div>
         </div>
 
-        <!-- Alur Penggunaan (01, 02, 03 — Lapang & Mudah Dipindai) -->
-        <div class="editorial-card p-6 sm:p-8">
-          <div class="mb-6 flex flex-col gap-1 sm:flex-row sm:items-end sm:justify-between">
+        <!-- Alur Penggunaan (01, 02, 03 — Teks 14px nyaman dibaca di Mobile) -->
+        <div class="editorial-card p-4 sm:p-8">
+          <div class="mb-5 flex flex-col gap-1 sm:mb-6 sm:flex-row sm:items-end sm:justify-between">
             <div>
-              <p class="text-[11px] font-bold uppercase tracking-[0.14em] text-[#6BB1AD]">Alur Penggunaan</p>
+              <p class="text-xs font-bold uppercase tracking-[0.12em] text-[#6BB1AD]">Alur Penggunaan</p>
               <h2 class="font-heading mt-1 text-lg font-extrabold tracking-[-0.02em] text-[#1E2F32]">Tiga langkah mulai menerjemahkan</h2>
             </div>
-            <p class="text-xs text-[#6E8184]">Sederhana, cepat, dan langsung berjalan di browser.</p>
+            <p class="text-sm text-[#6E8184] sm:text-xs">Sederhana, cepat, dan langsung berjalan di browser.</p>
           </div>
 
-          <div class="grid grid-cols-1 gap-6 md:grid-cols-3">
-            <div class="rounded-[16px] bg-[#F9FAF7] p-5 border border-[#A7BCBD]/25">
-              <div class="mb-3 flex items-center justify-between">
+          <div class="grid grid-cols-1 gap-4 sm:gap-6 md:grid-cols-3">
+            <div class="rounded-[16px] border border-[#A7BCBD]/25 bg-[#F9FAF7] p-4 sm:p-5">
+              <div class="mb-2.5 flex items-center justify-between">
                 <span class="font-heading font-mono-tabular text-2xl font-extrabold text-[#6BB1AD]">01</span>
                 <i data-lucide="webcam" class="h-[18px] w-[18px] text-[#6E8184]"></i>
               </div>
-              <h3 class="font-heading text-sm font-bold text-[#1E2F32]">Aktifkan kamera</h3>
-              <p class="mt-1.5 text-xs leading-relaxed text-[#4A5D60]">
+              <h3 class="font-heading text-base font-bold text-[#1E2F32] sm:text-sm">Aktifkan kamera</h3>
+              <p class="mt-1.5 text-sm leading-relaxed text-[#4A5D60] sm:text-xs">
                 Pilih mode <strong>BISINDO</strong> atau <strong>SIBI</strong> di Penerjemah, lalu nyalakan kamera Anda.
               </p>
             </div>
 
-            <div class="rounded-[16px] bg-[#F9FAF7] p-5 border border-[#A7BCBD]/25">
-              <div class="mb-3 flex items-center justify-between">
+            <div class="rounded-[16px] border border-[#A7BCBD]/25 bg-[#F9FAF7] p-4 sm:p-5">
+              <div class="mb-2.5 flex items-center justify-between">
                 <span class="font-heading font-mono-tabular text-2xl font-extrabold text-[#E5A9A9]">02</span>
                 <i data-lucide="hand" class="h-[18px] w-[18px] text-[#6E8184]"></i>
               </div>
-              <h3 class="font-heading text-sm font-bold text-[#1E2F32]">Peragakan isyarat</h3>
-              <p class="mt-1.5 text-xs leading-relaxed text-[#4A5D60]">
+              <h3 class="font-heading text-base font-bold text-[#1E2F32] sm:text-sm">Peragakan isyarat</h3>
+              <p class="mt-1.5 text-sm leading-relaxed text-[#4A5D60] sm:text-xs">
                 Arahkan tangan ke kamera dengan pencahayaan cukup agar gerakan terbaca stabil.
               </p>
             </div>
 
-            <div class="rounded-[16px] bg-[#F9FAF7] p-5 border border-[#A7BCBD]/25">
-              <div class="mb-3 flex items-center justify-between">
+            <div class="rounded-[16px] border border-[#A7BCBD]/25 bg-[#F9FAF7] p-4 sm:p-5">
+              <div class="mb-2.5 flex items-center justify-between">
                 <span class="font-heading font-mono-tabular text-2xl font-extrabold text-[#6BB1AD]">03</span>
                 <i data-lucide="volume-2" class="h-[18px] w-[18px] text-[#6E8184]"></i>
               </div>
-              <h3 class="font-heading text-sm font-bold text-[#1E2F32]">Baca &amp; dengarkan</h3>
-              <p class="mt-1.5 text-xs leading-relaxed text-[#4A5D60]">
+              <h3 class="font-heading text-base font-bold text-[#1E2F32] sm:text-sm">Baca &amp; dengarkan</h3>
+              <p class="mt-1.5 text-sm leading-relaxed text-[#4A5D60] sm:text-xs">
                 Teks tampil langsung, siap disuarakan dalam Bahasa Indonesia, disalin, atau disimpan.
               </p>
             </div>
@@ -606,29 +606,29 @@
       </section>
 
       <!-- ============================================================== -->
-      <!-- HALAMAN 2: PENERJEMAH ISYARAT (#penerjemah) — ABOVE THE FOLD   -->
+      <!-- HALAMAN 2: PENERJEMAH ISYARAT (#penerjemah) — MOBILE-FIRST     -->
       <!-- ============================================================== -->
       <section id="page-penerjemah" class="spa-page hidden space-y-4">
         <!-- Header Ringkas + 1 Segmented Control Utama [BISINDO | SIBI] -->
         <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <div>
-            <h1 class="font-heading text-2xl font-extrabold tracking-[-0.025em] text-[#1E2F32]">Penerjemah Isyarat</h1>
+            <h1 class="font-heading text-xl font-extrabold tracking-[-0.025em] text-[#1E2F32] sm:text-2xl">Penerjemah Isyarat</h1>
             <p class="mt-0.5 text-sm text-[#4A5D60]">Arahkan tangan Anda ke kamera untuk menerjemahkan isyarat secara langsung.</p>
           </div>
 
-          <!-- Satu-satunya Segmented Control Mode Bahasa -->
-          <div class="inline-flex w-fit items-center rounded-[12px] border border-[#A7BCBD]/40 bg-white p-1" role="group" aria-label="Pilih mode bahasa isyarat">
+          <!-- Satu-satunya Segmented Control Mode Bahasa (Touch target >= 44px di mobile) -->
+          <div class="inline-flex w-full items-center rounded-[12px] border border-[#A7BCBD]/40 bg-white p-1 sm:w-fit" role="group" aria-label="Pilih mode bahasa isyarat">
             <button
               type="button"
               data-mode-btn="BISINDO"
-              class="mode-toggle-btn rounded-[10px] bg-[#2D7A76] px-4 py-1.5 text-xs font-semibold text-white transition"
+              class="mode-toggle-btn min-h-[44px] flex-1 rounded-[10px] bg-[#2D7A76] px-4 py-2 text-sm font-semibold text-white transition sm:min-h-0 sm:flex-none sm:py-1.5 sm:text-xs"
             >
               BISINDO
             </button>
             <button
               type="button"
               data-mode-btn="SIBI"
-              class="mode-toggle-btn rounded-[10px] px-4 py-1.5 text-xs font-semibold text-[#4A5D60] transition hover:text-[#1E2F32]"
+              class="mode-toggle-btn min-h-[44px] flex-1 rounded-[10px] px-4 py-2 text-sm font-semibold text-[#4A5D60] transition hover:text-[#1E2F32] sm:min-h-0 sm:flex-none sm:py-1.5 sm:text-xs"
             >
               SIBI
             </button>
@@ -644,7 +644,7 @@
         >
           <div class="flex items-start gap-3">
             <i data-lucide="alert-triangle" class="mt-0.5 h-4 w-4 shrink-0 text-amber-600"></i>
-            <div class="text-xs leading-relaxed">
+            <div class="text-sm leading-relaxed sm:text-xs">
               <span class="font-semibold text-amber-950">Model belum dimuat:</span>
               Kamera aktif — menunggu file model di folder <code>models/</code> untuk memulai deteksi otomatis.
             </div>
@@ -659,7 +659,7 @@
         >
           <div class="flex items-start gap-3">
             <i data-lucide="video-off" class="mt-0.5 h-4 w-4 shrink-0 text-[#B84562]"></i>
-            <div class="text-xs leading-relaxed">
+            <div class="text-sm leading-relaxed sm:text-xs">
               <p class="font-semibold text-[#7F2E43]">Akses Kamera Gagal</p>
               <p id="camera-error-message" class="mt-0.5">
                 Izin kamera ditolak atau perangkat kamera tidak ditemukan.
@@ -668,21 +668,21 @@
           </div>
         </div>
 
-        <!-- Grid 2 Kolom Seimbang Above-the-Fold -->
-        <div class="grid grid-cols-1 items-stretch gap-5 lg:grid-cols-[minmax(0,1.45fr)_minmax(320px,1fr)]">
-          <!-- Kolom Kiri: Area Kamera Standby Sejuk (#EEF3F2) + Toolbar 1 Baris -->
-          <div class="editorial-card flex flex-col overflow-hidden p-4">
-            <div id="camera-stage-wrap" class="camera-stage relative aspect-[16/10] w-full flex-1 overflow-hidden">
+        <!-- Stacked Vertikal di Mobile (Kamera 4:3 di atas, Live Caption tepat di bawah), 2 Kolom di Desktop -->
+        <div class="grid grid-cols-1 items-stretch gap-4 sm:gap-5 lg:grid-cols-[minmax(0,1.45fr)_minmax(320px,1fr)]">
+          <!-- Kolom Atas/Kiri: Area Kamera 4:3 (Mobile) / 16:10 (Desktop) + Toolbar Ramah Jempol -->
+          <div class="editorial-card flex flex-col overflow-hidden p-3.5 sm:p-4">
+            <div id="camera-stage-wrap" class="camera-stage relative aspect-[4/3] w-full max-w-full flex-1 overflow-hidden sm:aspect-[16/10]">
               <video
                 id="webcam-video"
-                class="video-mirror hidden h-full w-full object-cover"
+                class="video-mirror hidden h-full w-full max-w-full object-cover"
                 autoplay
                 playsinline
                 muted
               ></video>
               <canvas
                 id="landmark-overlay-canvas"
-                class="video-mirror pointer-events-none absolute inset-0 hidden h-full w-full"
+                class="video-mirror pointer-events-none absolute inset-0 hidden h-full w-full max-w-full"
               ></canvas>
               <canvas id="capture-canvas" class="hidden" width="320" height="240"></canvas>
 
@@ -690,18 +690,18 @@
               <div id="camera-scanner" class="scanner-line hidden"></div>
 
               <!-- State Standby Terang Sejuk (#EEF3F2, Ikon Lingkaran Putih) -->
-              <div id="camera-placeholder" class="absolute inset-0 flex flex-col items-center justify-center p-6 text-center">
-                <div class="mb-3.5 flex h-14 w-14 items-center justify-center rounded-full border border-[#A7BCBD]/40 bg-white text-[#2D7A76]">
+              <div id="camera-placeholder" class="absolute inset-0 flex flex-col items-center justify-center p-5 text-center sm:p-6">
+                <div class="mb-3 flex h-14 w-14 items-center justify-center rounded-full border border-[#A7BCBD]/40 bg-white text-[#2D7A76]">
                   <i data-lucide="camera" class="h-6 w-6"></i>
                 </div>
                 <p class="font-heading text-base font-bold text-[#1E2F32]">Kamera belum diaktifkan</p>
-                <p class="mt-1 max-w-sm text-xs leading-relaxed text-[#4A5D60]">
-                  Klik tombol <strong>Aktifkan Kamera</strong> di bawah untuk mulai menerjemahkan gerakan tangan Anda secara langsung.
+                <p class="mt-1 max-w-xs text-sm leading-relaxed text-[#4A5D60] sm:max-w-sm sm:text-xs">
+                  Ketuk <strong>Aktifkan Kamera</strong> di bawah untuk mulai menerjemahkan gerakan tangan secara langsung.
                 </p>
               </div>
 
               <!-- Overlay Indikator Status Kamera (Tanpa Duplikasi Mode) -->
-              <div class="pointer-events-none absolute left-3.5 top-3.5 flex items-center gap-2">
+              <div class="pointer-events-none absolute left-3 top-3 flex items-center gap-2 sm:left-3.5 sm:top-3.5">
                 <div id="camera-overlay-badge" class="inline-flex items-center gap-2 rounded-full border border-[#A7BCBD]/40 bg-white/95 px-3 py-1 text-xs font-semibold text-[#1E2F32]">
                   <span id="camera-overlay-dot" class="h-2 w-2 rounded-full bg-[#A7BCBD]"></span>
                   <span id="camera-overlay-text">Kamera Nonaktif</span>
@@ -710,8 +710,8 @@
               </div>
 
               <!-- Overlay Prediksi Langsung -->
-              <div id="live-prediction-overlay" class="pointer-events-none absolute bottom-3.5 left-3.5 right-3.5 hidden">
-                <div class="inline-flex items-center gap-2.5 rounded-full border border-[#A7BCBD]/45 bg-white/95 px-4 py-1.5 text-xs text-[#1E2F32]">
+              <div id="live-prediction-overlay" class="pointer-events-none absolute bottom-3 left-3 right-3 hidden sm:bottom-3.5 sm:left-3.5 sm:right-3.5">
+                <div class="inline-flex max-w-full flex-wrap items-center gap-2 rounded-full border border-[#A7BCBD]/45 bg-white/95 px-3.5 py-1.5 text-xs text-[#1E2F32]">
                   <span id="live-prediction-prefix" class="font-semibold text-[#2D7A76]">Terdeteksi:</span>
                   <span id="live-prediction-label" class="font-heading text-sm font-extrabold">-</span>
                   <span id="live-prediction-conf" class="font-mono-tabular rounded-full bg-[#ECF5F4] px-2 py-0.5 text-[11px] font-semibold text-[#2D7A76]">0%</span>
@@ -719,14 +719,14 @@
               </div>
             </div>
 
-            <!-- Toolbar Kontrol Kamera 1 Baris -->
-            <div class="mt-3.5 flex flex-wrap items-center justify-between gap-3 pt-1">
+            <!-- Toolbar Kontrol Kamera Ramah Jempol (Area Sentuh >= 44px di Mobile) -->
+            <div class="mt-3.5 flex flex-col gap-2.5 pt-1 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between sm:gap-3">
               <!-- 1 Tombol Smart Toggle (Aktifkan Kamera <-> Hentikan Kamera) -->
-              <div class="flex items-center gap-2">
+              <div class="flex w-full items-center gap-2 sm:w-auto">
                 <button
                   id="btn-start-camera"
                   type="button"
-                  class="inline-flex items-center gap-2 rounded-[12px] bg-[#2D7A76] px-4 py-2 text-xs font-semibold text-white transition hover:bg-[#23615E] disabled:cursor-not-allowed disabled:opacity-50"
+                  class="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-[12px] bg-[#2D7A76] px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-[#23615E] disabled:cursor-not-allowed disabled:opacity-50 sm:min-h-0 sm:w-auto sm:py-2 sm:text-xs"
                 >
                   <i data-lucide="video" class="h-4 w-4"></i>
                   <span>Aktifkan Kamera</span>
@@ -735,41 +735,41 @@
                   id="btn-stop-camera"
                   type="button"
                   disabled
-                  class="hidden items-center gap-2 rounded-[12px] border border-[#E5A9A9] bg-[#FBF1F1] px-4 py-2 text-xs font-semibold text-[#B84562] transition hover:bg-[#f7e4e4] disabled:cursor-not-allowed disabled:opacity-50"
+                  class="hidden min-h-[44px] w-full items-center justify-center gap-2 rounded-[12px] border border-[#E5A9A9] bg-[#FBF1F1] px-4 py-2.5 text-sm font-semibold text-[#B84562] transition hover:bg-[#f7e4e4] disabled:cursor-not-allowed disabled:opacity-50 sm:min-h-0 sm:w-auto sm:py-2 sm:text-xs"
                 >
                   <i data-lucide="video-off" class="h-4 w-4"></i>
                   <span>Hentikan Kamera</span>
                 </button>
               </div>
 
-              <!-- Dropdown Kamera + Custom Toggle Switch Sensor Tangan (#2D7A76) -->
-              <div class="flex flex-wrap items-center gap-3">
+              <!-- Dropdown Kamera + Custom Toggle Switch Sensor Tangan -->
+              <div class="grid grid-cols-1 gap-2 min-[380px]:grid-cols-2 sm:flex sm:flex-wrap sm:items-center sm:gap-3">
                 <label for="camera-device-select" class="sr-only">Pilih perangkat kamera</label>
                 <select
                   id="camera-device-select"
-                  class="custom-select max-w-[190px] rounded-[12px] border border-[#A7BCBD]/45 bg-[#F9FAF7] py-2 pl-3 text-xs font-medium text-[#1E2F32] transition hover:border-[#6BB1AD] focus:border-[#2D7A76] focus:bg-white focus:outline-none"
+                  class="custom-select min-h-[44px] w-full rounded-[12px] border border-[#A7BCBD]/45 bg-[#F9FAF7] py-2 pl-3 text-base font-medium text-[#1E2F32] transition hover:border-[#6BB1AD] focus:border-[#2D7A76] focus:bg-white focus:outline-none sm:min-h-0 sm:max-w-[190px] sm:text-xs"
                   title="Pilih perangkat kamera"
                 >
                   <option value="">Kamera Default</option>
                 </select>
 
-                <label for="toggle-hand-sensor" class="inline-flex cursor-pointer items-center gap-2.5 rounded-[12px] border border-[#A7BCBD]/45 bg-[#F9FAF7] px-3 py-1.5 text-xs font-medium text-[#1E2F32] transition hover:border-[#6BB1AD]">
+                <label for="toggle-hand-sensor" class="inline-flex min-h-[44px] cursor-pointer items-center justify-between gap-2.5 rounded-[12px] border border-[#A7BCBD]/45 bg-[#F9FAF7] px-3 py-2 text-sm font-medium text-[#1E2F32] transition hover:border-[#6BB1AD] sm:min-h-0 sm:py-1.5 sm:text-xs">
                   <span>Sensor tangan</span>
-                  <span class="relative inline-flex items-center">
+                  <span class="relative inline-flex shrink-0 items-center">
                     <input id="toggle-hand-sensor" type="checkbox" role="switch" checked class="peer sr-only" />
-                    <span class="h-5 w-9 rounded-full bg-[#A7BCBD]/70 transition peer-checked:bg-[#2D7A76] peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-[#2D7A76] after:absolute after:left-0.5 after:top-0.5 after:h-4 after:w-4 after:rounded-full after:bg-white after:transition-transform peer-checked:after:translate-x-4"></span>
+                    <span class="h-6 w-10 rounded-full bg-[#A7BCBD]/70 transition peer-checked:bg-[#2D7A76] peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-[#2D7A76] after:absolute after:left-0.5 after:top-0.5 after:h-5 after:w-5 after:rounded-full after:bg-white after:transition-transform peer-checked:after:translate-x-4 sm:h-5 sm:w-9 sm:after:h-4 sm:after:w-4"></span>
                   </span>
                 </label>
               </div>
             </div>
           </div>
 
-          <!-- Kolom Kanan: Panel Live Caption (Border 1px Seragam, Tanpa Garis Atas Tebal) -->
-          <div class="editorial-card flex flex-col p-5">
+          <!-- Kolom Bawah/Kanan: Panel Live Caption & Tombol Kontrol (>= 44px) -->
+          <div class="editorial-card flex flex-col p-4 sm:p-5">
             <div class="mb-3 flex items-center justify-between gap-2">
               <div>
                 <h2 class="font-heading text-base font-bold text-[#1E2F32]">Live Caption</h2>
-                <p class="text-xs text-[#6E8184]">Hasil terjemahan real-time; dapat diedit untuk uji suara.</p>
+                <p class="text-sm text-[#6E8184] sm:text-xs">Hasil terjemahan real-time; dapat diedit untuk uji suara.</p>
               </div>
               <span id="result-mode-badge" class="hidden">BISINDO</span>
             </div>
@@ -777,46 +777,46 @@
             <label for="translation-output" class="sr-only">Teks hasil terjemahan</label>
             <textarea
               id="translation-output"
-              rows="6"
+              rows="5"
               placeholder="Teks hasil deteksi bahasa isyarat akan muncul di sini..."
-              class="min-h-[190px] w-full flex-1 resize-none rounded-[14px] border border-[#A7BCBD]/40 bg-[#F9FAF7] p-4 text-xl font-bold leading-snug text-[#1E2F32] placeholder:text-sm placeholder:font-normal placeholder:text-[#6E8184]/75 transition focus:border-[#2D7A76] focus:bg-white focus:outline-none"
+              class="min-h-[140px] w-full flex-1 resize-none rounded-[14px] border border-[#A7BCBD]/40 bg-[#F9FAF7] p-3.5 text-lg font-bold leading-snug text-[#1E2F32] placeholder:text-base placeholder:font-normal placeholder:text-[#6E8184]/75 transition focus:border-[#2D7A76] focus:bg-white focus:outline-none sm:min-h-[190px] sm:p-4 sm:text-xl sm:placeholder:text-sm"
             ></textarea>
 
             <!-- Status Suara & Jumlah Karakter -->
-            <div class="mt-2.5 flex items-center gap-2 text-xs text-[#6E8184]">
+            <div class="mt-2.5 flex items-center gap-2 text-sm text-[#6E8184] sm:text-xs">
               <span id="tts-status-indicator">Suara Indonesia siap</span>
               <span aria-hidden="true" class="text-[#A7BCBD]">•</span>
               <span id="translation-char-count" class="font-mono-tabular">0 karakter</span>
             </div>
 
-            <!-- Hirarki Tombol Aksi -->
-            <div class="mt-4 space-y-2">
+            <!-- Hirarki Tombol Aksi (Semua >= 44px touch target) -->
+            <div class="mt-4 space-y-2.5 sm:space-y-2">
               <button
                 id="btn-speak-tts"
                 type="button"
                 title="Bacakan teks dengan suara Bahasa Indonesia"
-                class="inline-flex w-full items-center justify-center gap-2 rounded-[12px] bg-[#2D7A76] px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-[#23615E]"
+                class="inline-flex min-h-[46px] w-full items-center justify-center gap-2 rounded-[12px] bg-[#2D7A76] px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-[#23615E]"
               >
                 <i data-lucide="volume-2" class="h-4 w-4"></i>
                 <span id="btn-speak-label">Ucapkan Suara</span>
               </button>
 
-              <div class="grid grid-cols-2 gap-2">
+              <div class="grid grid-cols-2 gap-2.5 sm:gap-2">
                 <button
                   id="btn-copy-text"
                   type="button"
-                  class="inline-flex items-center justify-center gap-2 rounded-[12px] border border-[#A7BCBD]/45 bg-white px-3.5 py-2 text-xs font-semibold text-[#1E2F32] transition hover:border-[#6BB1AD] hover:bg-[#ECF5F4] hover:text-[#2D7A76]"
+                  class="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-[12px] border border-[#A7BCBD]/45 bg-white px-3.5 py-2 text-sm font-semibold text-[#1E2F32] transition hover:border-[#6BB1AD] hover:bg-[#ECF5F4] hover:text-[#2D7A76] sm:text-xs"
                 >
-                  <i data-lucide="copy" class="h-3.5 w-3.5"></i>
+                  <i data-lucide="copy" class="h-4 w-4 sm:h-3.5 sm:w-3.5"></i>
                   <span>Salin</span>
                 </button>
 
                 <button
                   id="btn-save-history"
                   type="button"
-                  class="inline-flex items-center justify-center gap-2 rounded-[12px] border border-[#A7BCBD]/45 bg-white px-3.5 py-2 text-xs font-semibold text-[#1E2F32] transition hover:border-[#6BB1AD] hover:bg-[#ECF5F4] hover:text-[#2D7A76]"
+                  class="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-[12px] border border-[#A7BCBD]/45 bg-white px-3.5 py-2 text-sm font-semibold text-[#1E2F32] transition hover:border-[#6BB1AD] hover:bg-[#ECF5F4] hover:text-[#2D7A76] sm:text-xs"
                 >
-                  <i data-lucide="bookmark-plus" class="h-3.5 w-3.5"></i>
+                  <i data-lucide="bookmark-plus" class="h-4 w-4 sm:h-3.5 sm:w-3.5"></i>
                   <span>Simpan</span>
                 </button>
               </div>
@@ -824,9 +824,9 @@
               <button
                 id="btn-clear-text"
                 type="button"
-                class="inline-flex w-full items-center justify-center gap-1.5 rounded-[12px] px-3 py-2 text-xs font-medium text-[#6E8184] transition hover:bg-[#FBF1F1] hover:text-[#B84562]"
+                class="inline-flex min-h-[44px] w-full items-center justify-center gap-1.5 rounded-[12px] px-3 py-2 text-sm font-medium text-[#6E8184] transition hover:bg-[#FBF1F1] hover:text-[#B84562] sm:min-h-[40px] sm:text-xs"
               >
-                <i data-lucide="eraser" class="h-3.5 w-3.5"></i>
+                <i data-lucide="eraser" class="h-4 w-4 sm:h-3.5 sm:w-3.5"></i>
                 <span>Bersihkan teks</span>
               </button>
             </div>
@@ -835,13 +835,13 @@
 
         <!-- Diagnostik Sistem: Collapsible Accordion Kompak (Default Tertutup) -->
         <details id="diagnostics-accordion" class="editorial-card diag-accordion overflow-hidden">
-          <summary class="flex flex-wrap items-center justify-between gap-3 px-5 py-3.5 transition hover:bg-[#F9FAF7]">
+          <summary class="flex min-h-[52px] flex-wrap items-center justify-between gap-2.5 px-4 py-3 transition hover:bg-[#F9FAF7] sm:px-5 sm:py-3.5">
             <div class="flex items-center gap-2.5">
               <i data-lucide="activity" class="h-4 w-4 text-[#2D7A76]"></i>
-              <span class="font-heading text-xs font-bold text-[#1E2F32]">Diagnostik sistem</span>
+              <span class="font-heading text-sm font-bold text-[#1E2F32] sm:text-xs">Diagnostik sistem</span>
             </div>
 
-            <div class="flex flex-wrap items-center gap-2">
+            <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
               <span id="diag-pill-camera" class="font-mono-tabular rounded-full bg-[#F4F3E8] px-2.5 py-0.5 text-[11px] font-medium text-[#4A5D60]">Kamera: Nonaktif</span>
               <span id="diag-pill-ws" class="font-mono-tabular rounded-full bg-[#ECF5F4] px-2.5 py-0.5 text-[11px] font-medium text-[#2D7A76]">API Online</span>
               <span id="diag-pill-model" class="font-mono-tabular rounded-full bg-[#ECF5F4] px-2.5 py-0.5 text-[11px] font-medium text-[#2D7A76]">Model Siap</span>
@@ -850,13 +850,13 @@
             </div>
           </summary>
 
-          <div class="border-t border-[#A7BCBD]/30 bg-[#F9FAF7] px-5 py-4">
-            <div class="mb-3 flex items-center justify-between gap-2">
-              <p class="text-xs text-[#6E8184]">Detail koneksi real-time, jalur file model, dan status sensor tangan.</p>
+          <div class="border-t border-[#A7BCBD]/30 bg-[#F9FAF7] px-4 py-4 sm:px-5">
+            <div class="mb-3 flex flex-wrap items-center justify-between gap-2">
+              <p class="text-sm text-[#6E8184] sm:text-xs">Detail koneksi real-time, jalur file model, dan status sensor tangan.</p>
               <button
                 id="btn-refresh-health"
                 type="button"
-                class="inline-flex items-center gap-1.5 rounded-[10px] border border-[#A7BCBD]/45 bg-white px-3 py-1.5 text-xs font-semibold text-[#4A5D60] transition hover:border-[#6BB1AD] hover:bg-[#ECF5F4] hover:text-[#2D7A76]"
+                class="inline-flex min-h-[44px] items-center gap-1.5 rounded-[10px] border border-[#A7BCBD]/45 bg-white px-3.5 py-2 text-xs font-semibold text-[#4A5D60] transition hover:border-[#6BB1AD] hover:bg-[#ECF5F4] hover:text-[#2D7A76] sm:min-h-0 sm:py-1.5"
               >
                 <i data-lucide="refresh-cw" class="h-3.5 w-3.5"></i>
                 <span>Periksa ulang</span>
@@ -865,19 +865,19 @@
 
             <div class="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
               <div class="rounded-[14px] border border-[#A7BCBD]/35 bg-white p-3.5">
-                <p class="text-[11px] font-medium text-[#6E8184]">Kamera</p>
+                <p class="text-xs font-medium text-[#6E8184]">Kamera</p>
                 <p id="diag-camera" class="font-mono-tabular mt-1 text-xs font-semibold text-[#1E2F32]">Nonaktif</p>
               </div>
               <div class="rounded-[14px] border border-[#A7BCBD]/35 bg-white p-3.5">
-                <p class="text-[11px] font-medium text-[#6E8184]">Koneksi</p>
+                <p class="text-xs font-medium text-[#6E8184]">Koneksi</p>
                 <p id="diag-ws" class="font-mono-tabular mt-1 text-xs font-semibold text-[#1E2F32]">Menunggu Kamera</p>
               </div>
               <div class="rounded-[14px] border border-[#A7BCBD]/35 bg-white p-3.5">
-                <p class="text-[11px] font-medium text-[#6E8184]">File Model CV</p>
+                <p class="text-xs font-medium text-[#6E8184]">File Model CV</p>
                 <p id="diag-model" class="font-mono-tabular mt-1 break-all text-xs font-semibold text-amber-700">Belum Dimuat</p>
               </div>
               <div class="rounded-[14px] border border-[#A7BCBD]/35 bg-white p-3.5">
-                <p class="text-[11px] font-medium text-[#6E8184]">Sensor Tangan</p>
+                <p class="text-xs font-medium text-[#6E8184]">Sensor Tangan</p>
                 <p id="diag-mediapipe" class="font-mono-tabular mt-1 text-xs font-semibold text-[#1E2F32]">Memeriksa...</p>
               </div>
             </div>
@@ -886,35 +886,35 @@
       </section>
 
       <!-- ============================================================== -->
-      <!-- HALAMAN 3: KAMUS ISYARAT (#kamus)                              -->
+      <!-- HALAMAN 3: KAMUS ISYARAT (#kamus) — MOBILE-FIRST               -->
       <!-- ============================================================== -->
-      <section id="page-kamus" class="spa-page hidden space-y-5">
-        <!-- Header Kamus Ramping (Tanpa Dot-Grid, 2 Stat Pill Sama Lebar) -->
-        <div class="editorial-card p-5 sm:p-6">
+      <section id="page-kamus" class="spa-page hidden space-y-4 sm:space-y-5">
+        <!-- Header Kamus Ramping (2 Stat Pill Sama Lebar) -->
+        <div class="editorial-card p-4 sm:p-6">
           <div class="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
             <div class="space-y-1">
-              <h1 class="font-heading text-2xl font-extrabold tracking-[-0.025em] text-[#1E2F32]">Kamus Isyarat</h1>
+              <h1 class="font-heading text-xl font-extrabold tracking-[-0.025em] text-[#1E2F32] sm:text-2xl">Kamus Isyarat</h1>
               <p class="max-w-2xl text-sm leading-relaxed text-[#4A5D60]">
                 Panduan visual <strong>26 huruf Abjad BISINDO (A–Z)</strong>, <strong>angka 1–10</strong>, dan kosakata sapaan sehari-hari lengkap dengan langkah peragaan serta audio pengucapan Bahasa Indonesia.
               </p>
             </div>
 
-            <div class="grid shrink-0 grid-cols-2 gap-3 sm:w-[300px]">
-              <div class="flex flex-col items-center justify-center rounded-[14px] border border-[#6BB1AD]/40 bg-[#ECF5F4] px-3.5 py-2.5 text-center">
+            <div class="grid w-full shrink-0 grid-cols-2 gap-3 sm:w-[300px]">
+              <div class="flex flex-col items-center justify-center rounded-[14px] border border-[#6BB1AD]/40 bg-[#ECF5F4] px-3 py-2.5 text-center">
                 <p id="dict-stat-total" class="font-heading font-mono-tabular text-xl font-extrabold text-[#2D7A76]">46</p>
-                <p class="text-[11px] font-medium text-[#4A5D60]">Total kosakata</p>
+                <p class="text-xs font-medium text-[#4A5D60]">Total kosakata</p>
               </div>
-              <div class="flex flex-col items-center justify-center rounded-[14px] border border-[#A7BCBD]/35 bg-[#F4F3E8] px-3.5 py-2.5 text-center">
+              <div class="flex flex-col items-center justify-center rounded-[14px] border border-[#A7BCBD]/35 bg-[#F4F3E8] px-3 py-2.5 text-center">
                 <p id="dict-stat-ai-ready" class="font-heading font-mono-tabular text-xl font-extrabold text-[#2D7A76]">32</p>
-                <p class="text-[11px] font-medium text-[#4A5D60]">Aktif di model AI</p>
+                <p class="text-xs font-medium text-[#4A5D60]">Aktif di model AI</p>
               </div>
             </div>
           </div>
         </div>
 
-        <!-- Pencarian, 6 Filter Pill Seragam & Indeks Abjad A-Z Wrap Rapi -->
-        <div class="editorial-card p-4 sm:p-5 space-y-4">
-          <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+        <!-- Pencarian, 6 Filter Pill (>= 44px di mobile) & Indeks Abjad A-Z -->
+        <div class="editorial-card space-y-4 p-4 sm:p-5">
+          <div class="flex flex-col gap-2.5 sm:flex-row sm:items-center sm:justify-between sm:gap-3">
             <div class="relative flex-1">
               <label for="dictionary-search" class="sr-only">Cari kosakata kamus isyarat</label>
               <i data-lucide="search" class="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#6E8184]"></i>
@@ -922,38 +922,38 @@
                 id="dictionary-search"
                 type="search"
                 aria-label="Cari kosakata kamus isyarat"
-                placeholder="Cari huruf (A–Z), angka (1–10), kata (Halo, Maaf, Tolong)..."
-                class="w-full rounded-[12px] border border-[#A7BCBD]/45 bg-[#F9FAF7] py-2.5 pl-10 pr-4 text-sm text-[#1E2F32] placeholder:text-[#6E8184]/75 transition focus:border-[#2D7A76] focus:bg-white focus:outline-none"
+                placeholder="Cari huruf (A–Z), angka (1–10), kata..."
+                class="min-h-[44px] w-full rounded-[12px] border border-[#A7BCBD]/45 bg-[#F9FAF7] py-2.5 pl-10 pr-4 text-base text-[#1E2F32] placeholder:text-[#6E8184]/75 transition focus:border-[#2D7A76] focus:bg-white focus:outline-none sm:text-sm"
               />
             </div>
-            <span id="dictionary-result-count" class="shrink-0 text-xs font-medium text-[#6E8184]">Menampilkan 46 kosakata</span>
+            <span id="dictionary-result-count" class="shrink-0 text-sm font-medium text-[#6E8184] sm:text-xs">Menampilkan 46 kosakata</span>
           </div>
 
-          <!-- 6 Filter Pill Seragam -->
+          <!-- 6 Filter Pill Seragam (Area sentuh >= 44px di mobile) -->
           <div id="dictionary-filter-tabs" class="flex flex-wrap items-center gap-2" role="tablist" aria-label="Filter kategori kamus">
-            <button type="button" role="tab" aria-selected="true" data-dict-filter="Semua" class="dict-tab-btn inline-flex h-9 items-center rounded-full border border-[#2D7A76] bg-[#2D7A76] px-3.5 text-xs font-semibold text-white transition">Semua</button>
-            <button type="button" role="tab" aria-selected="false" data-dict-filter="BISINDO" class="dict-tab-btn inline-flex h-9 items-center rounded-full border border-[#A7BCBD]/40 bg-[#F9FAF7] px-3.5 text-xs font-semibold text-[#4A5D60] transition hover:border-[#6BB1AD] hover:text-[#2D7A76]">BISINDO</button>
-            <button type="button" role="tab" aria-selected="false" data-dict-filter="SIBI" class="dict-tab-btn inline-flex h-9 items-center rounded-full border border-[#A7BCBD]/40 bg-[#F9FAF7] px-3.5 text-xs font-semibold text-[#4A5D60] transition hover:border-[#6BB1AD] hover:text-[#2D7A76]">SIBI</button>
-            <button type="button" role="tab" aria-selected="false" data-dict-filter="Alfabet & Angka" class="dict-tab-btn inline-flex h-9 items-center rounded-full border border-[#A7BCBD]/40 bg-[#F9FAF7] px-3.5 text-xs font-semibold text-[#4A5D60] transition hover:border-[#6BB1AD] hover:text-[#2D7A76]">Alfabet &amp; Angka</button>
-            <button type="button" role="tab" aria-selected="false" data-dict-filter="Sapaan & Sehari-hari" class="dict-tab-btn inline-flex h-9 items-center rounded-full border border-[#A7BCBD]/40 bg-[#F9FAF7] px-3.5 text-xs font-semibold text-[#4A5D60] transition hover:border-[#6BB1AD] hover:text-[#2D7A76]">Sapaan &amp; Sehari-hari</button>
-            <button type="button" role="tab" aria-selected="false" data-dict-filter="Aktif AI" class="dict-tab-btn inline-flex h-9 items-center gap-1.5 rounded-full border border-[#A7BCBD]/40 bg-[#F9FAF7] px-3.5 text-xs font-semibold text-[#4A5D60] transition hover:border-[#6BB1AD] hover:text-[#2D7A76]">
+            <button type="button" role="tab" aria-selected="true" data-dict-filter="Semua" class="dict-tab-btn inline-flex min-h-[44px] items-center rounded-full border border-[#2D7A76] bg-[#2D7A76] px-4 text-sm font-semibold text-white transition sm:min-h-0 sm:h-9 sm:px-3.5 sm:text-xs">Semua</button>
+            <button type="button" role="tab" aria-selected="false" data-dict-filter="BISINDO" class="dict-tab-btn inline-flex min-h-[44px] items-center rounded-full border border-[#A7BCBD]/40 bg-[#F9FAF7] px-4 text-sm font-semibold text-[#4A5D60] transition hover:border-[#6BB1AD] hover:text-[#2D7A76] sm:min-h-0 sm:h-9 sm:px-3.5 sm:text-xs">BISINDO</button>
+            <button type="button" role="tab" aria-selected="false" data-dict-filter="SIBI" class="dict-tab-btn inline-flex min-h-[44px] items-center rounded-full border border-[#A7BCBD]/40 bg-[#F9FAF7] px-4 text-sm font-semibold text-[#4A5D60] transition hover:border-[#6BB1AD] hover:text-[#2D7A76] sm:min-h-0 sm:h-9 sm:px-3.5 sm:text-xs">SIBI</button>
+            <button type="button" role="tab" aria-selected="false" data-dict-filter="Alfabet & Angka" class="dict-tab-btn inline-flex min-h-[44px] items-center rounded-full border border-[#A7BCBD]/40 bg-[#F9FAF7] px-4 text-sm font-semibold text-[#4A5D60] transition hover:border-[#6BB1AD] hover:text-[#2D7A76] sm:min-h-0 sm:h-9 sm:px-3.5 sm:text-xs">Alfabet &amp; Angka</button>
+            <button type="button" role="tab" aria-selected="false" data-dict-filter="Sapaan & Sehari-hari" class="dict-tab-btn inline-flex min-h-[44px] items-center rounded-full border border-[#A7BCBD]/40 bg-[#F9FAF7] px-4 text-sm font-semibold text-[#4A5D60] transition hover:border-[#6BB1AD] hover:text-[#2D7A76] sm:min-h-0 sm:h-9 sm:px-3.5 sm:text-xs">Sapaan &amp; Sehari-hari</button>
+            <button type="button" role="tab" aria-selected="false" data-dict-filter="Aktif AI" class="dict-tab-btn inline-flex min-h-[44px] items-center gap-1.5 rounded-full border border-[#A7BCBD]/40 bg-[#F9FAF7] px-4 text-sm font-semibold text-[#4A5D60] transition hover:border-[#6BB1AD] hover:text-[#2D7A76] sm:min-h-0 sm:h-9 sm:px-3.5 sm:text-xs">
               <span class="h-2 w-2 rounded-full bg-[#2D7A76]"></span>
               <span>Siap Deteksi AI</span>
             </button>
           </div>
 
-          <!-- Indeks Cepat A-Z Wrap Penuh di Desktop -->
+          <!-- Indeks Cepat A-Z (Scroll sentuh halus di Mobile, Wrap penuh di Desktop) -->
           <div class="flex flex-col gap-2 border-t border-[#A7BCBD]/30 pt-3.5 sm:flex-row sm:items-start">
-            <span class="shrink-0 pt-1.5 text-xs font-semibold text-[#6E8184]">Abjad:</span>
-            <div id="dictionary-az-bar" class="no-scrollbar flex flex-nowrap items-center gap-1.5 overflow-x-auto sm:flex-wrap sm:overflow-visible"></div>
+            <span class="shrink-0 text-sm font-semibold text-[#6E8184] sm:pt-1.5 sm:text-xs">Abjad:</span>
+            <div id="dictionary-az-bar" class="no-scrollbar flex flex-nowrap items-center gap-1.5 overflow-x-auto pb-1 sm:flex-wrap sm:overflow-visible sm:pb-0"></div>
           </div>
         </div>
 
-        <!-- Grid Kartu Kosakata -->
-        <div id="dictionary-grid" class="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4"></div>
+        <!-- Grid Kartu Kosakata: 1-2 Kolom di Mobile, 3-4 Kolom di Desktop -->
+        <div id="dictionary-grid" class="grid grid-cols-1 gap-3.5 min-[400px]:grid-cols-2 sm:gap-5 lg:grid-cols-3 xl:grid-cols-4"></div>
 
         <!-- Empty State Kamus -->
-        <div id="dictionary-empty" class="hidden mx-auto max-w-xl rounded-[20px] border border-dashed border-[#A7BCBD] bg-white px-6 py-12 text-center">
+        <div id="dictionary-empty" class="hidden mx-auto max-w-xl rounded-[20px] border border-dashed border-[#A7BCBD] bg-white px-5 py-10 text-center sm:px-6 sm:py-12">
           <div class="mx-auto mb-3.5 flex h-12 w-12 items-center justify-center rounded-[14px] bg-[#ECF5F4] text-[#2D7A76]">
             <i data-lucide="search-x" class="h-5 w-5"></i>
           </div>
@@ -963,20 +963,20 @@
       </section>
 
       <!-- ============================================================== -->
-      <!-- HALAMAN 4: RIWAYAT TERJEMAHAN (#riwayat)                       -->
+      <!-- HALAMAN 4: RIWAYAT TERJEMAHAN (#riwayat) — MOBILE-FIRST        -->
       <!-- ============================================================== -->
-      <section id="page-riwayat" class="spa-page hidden space-y-5">
+      <section id="page-riwayat" class="spa-page hidden space-y-4 sm:space-y-5">
         <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <div>
-            <h1 class="font-heading text-2xl font-extrabold tracking-[-0.025em] text-[#1E2F32]">Riwayat Terjemahan</h1>
+            <h1 class="font-heading text-xl font-extrabold tracking-[-0.025em] text-[#1E2F32] sm:text-2xl">Riwayat Terjemahan</h1>
             <p class="mt-0.5 text-sm text-[#4A5D60]">Kelola, putar ulang suara, atau ekspor catatan terjemahan yang tersimpan.</p>
           </div>
-          <div class="flex flex-wrap items-center gap-2.5">
+          <div class="flex w-full items-center gap-2.5 sm:w-auto">
             <button
               id="btn-export-csv"
               type="button"
               disabled
-              class="inline-flex items-center gap-2 rounded-[12px] border border-[#A7BCBD]/45 bg-white px-4 py-2 text-xs font-semibold text-[#1E2F32] transition hover:border-[#6BB1AD] hover:bg-[#ECF5F4] hover:text-[#2D7A76] disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:border-[#A7BCBD]/45 disabled:hover:bg-white disabled:hover:text-[#1E2F32]"
+              class="inline-flex min-h-[44px] flex-1 items-center justify-center gap-2 rounded-[12px] border border-[#A7BCBD]/45 bg-white px-4 py-2 text-sm font-semibold text-[#1E2F32] transition hover:border-[#6BB1AD] hover:bg-[#ECF5F4] hover:text-[#2D7A76] disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:border-[#A7BCBD]/45 disabled:hover:bg-white disabled:hover:text-[#1E2F32] sm:min-h-0 sm:flex-none sm:text-xs"
             >
               <i data-lucide="download" class="h-4 w-4"></i>
               <span>Ekspor CSV</span>
@@ -985,7 +985,7 @@
               id="btn-clear-all-history"
               type="button"
               disabled
-              class="inline-flex items-center gap-2 rounded-[12px] border border-[#A7BCBD]/45 bg-white px-4 py-2 text-xs font-semibold text-[#4A5D60] transition hover:border-[#E5A9A9] hover:bg-[#FBF1F1] hover:text-[#B84562] disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:border-[#A7BCBD]/45 disabled:hover:bg-white disabled:hover:text-[#4A5D60]"
+              class="inline-flex min-h-[44px] flex-1 items-center justify-center gap-2 rounded-[12px] border border-[#A7BCBD]/45 bg-white px-4 py-2 text-sm font-semibold text-[#4A5D60] transition hover:border-[#E5A9A9] hover:bg-[#FBF1F1] hover:text-[#B84562] disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:border-[#A7BCBD]/45 disabled:hover:bg-white disabled:hover:text-[#4A5D60] sm:min-h-0 sm:flex-none sm:text-xs"
             >
               <i data-lucide="trash-2" class="h-4 w-4"></i>
               <span>Hapus semua</span>
@@ -1003,13 +1003,13 @@
               type="search"
               aria-label="Cari teks riwayat terjemahan"
               placeholder="Cari teks riwayat terjemahan..."
-              class="w-full rounded-[12px] border border-[#A7BCBD]/45 bg-[#F9FAF7] py-2.5 pl-10 pr-4 text-sm text-[#1E2F32] placeholder:text-[#6E8184]/75 transition focus:border-[#2D7A76] focus:bg-white focus:outline-none"
+              class="min-h-[44px] w-full rounded-[12px] border border-[#A7BCBD]/45 bg-[#F9FAF7] py-2.5 pl-10 pr-4 text-base text-[#1E2F32] placeholder:text-[#6E8184]/75 transition focus:border-[#2D7A76] focus:bg-white focus:outline-none sm:text-sm"
             />
           </div>
-          <div class="flex flex-wrap items-center gap-2" role="group" aria-label="Filter mode riwayat">
-            <button type="button" data-history-filter="Semua" class="history-filter-btn inline-flex h-9 items-center rounded-full border border-[#2D7A76] bg-[#2D7A76] px-3.5 text-xs font-semibold text-white transition">Semua</button>
-            <button type="button" data-history-filter="BISINDO" class="history-filter-btn inline-flex h-9 items-center rounded-full border border-[#A7BCBD]/40 bg-[#F9FAF7] px-3.5 text-xs font-semibold text-[#4A5D60] transition hover:border-[#6BB1AD] hover:text-[#2D7A76]">BISINDO</button>
-            <button type="button" data-history-filter="SIBI" class="history-filter-btn inline-flex h-9 items-center rounded-full border border-[#A7BCBD]/40 bg-[#F9FAF7] px-3.5 text-xs font-semibold text-[#4A5D60] transition hover:border-[#6BB1AD] hover:text-[#2D7A76]">SIBI</button>
+          <div class="flex w-full items-center gap-2 sm:w-auto" role="group" aria-label="Filter mode riwayat">
+            <button type="button" data-history-filter="Semua" class="history-filter-btn inline-flex min-h-[44px] flex-1 items-center justify-center rounded-full border border-[#2D7A76] bg-[#2D7A76] px-3.5 text-sm font-semibold text-white transition sm:min-h-0 sm:h-9 sm:flex-none sm:text-xs">Semua</button>
+            <button type="button" data-history-filter="BISINDO" class="history-filter-btn inline-flex min-h-[44px] flex-1 items-center justify-center rounded-full border border-[#A7BCBD]/40 bg-[#F9FAF7] px-3.5 text-sm font-semibold text-[#4A5D60] transition hover:border-[#6BB1AD] hover:text-[#2D7A76] sm:min-h-0 sm:h-9 sm:flex-none sm:text-xs">BISINDO</button>
+            <button type="button" data-history-filter="SIBI" class="history-filter-btn inline-flex min-h-[44px] flex-1 items-center justify-center rounded-full border border-[#A7BCBD]/40 bg-[#F9FAF7] px-3.5 text-sm font-semibold text-[#4A5D60] transition hover:border-[#6BB1AD] hover:text-[#2D7A76] sm:min-h-0 sm:h-9 sm:flex-none sm:text-xs">SIBI</button>
           </div>
         </div>
 
@@ -1017,7 +1017,7 @@
         <div id="history-list" class="space-y-3"></div>
 
         <!-- Empty State Riwayat -->
-        <div id="history-empty" class="hidden mx-auto max-w-xl rounded-[20px] border border-dashed border-[#A7BCBD] bg-white px-6 py-12 text-center">
+        <div id="history-empty" class="hidden mx-auto max-w-xl rounded-[20px] border border-dashed border-[#A7BCBD] bg-white px-5 py-10 text-center sm:px-6 sm:py-12">
           <div class="mx-auto mb-3.5 flex h-12 w-12 items-center justify-center rounded-[14px] bg-[#ECF5F4] text-[#2D7A76]">
             <i data-lucide="history" class="h-6 w-6"></i>
           </div>
@@ -1028,7 +1028,7 @@
           <button
             type="button"
             data-nav-target="penerjemah"
-            class="mt-5 inline-flex items-center gap-2 rounded-[12px] bg-[#2D7A76] px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-[#23615E]"
+            class="mt-5 inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-[12px] bg-[#2D7A76] px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-[#23615E] sm:w-auto"
           >
             <i data-lucide="camera" class="h-4 w-4"></i>
             <span>Buka Penerjemah Isyarat</span>
@@ -1037,14 +1037,14 @@
       </section>
 
       <!-- ============================================================== -->
-      <!-- HALAMAN 5: PENGATURAN (#pengaturan) — MAX WIDTH 820PX          -->
+      <!-- HALAMAN 5: PENGATURAN (#pengaturan) — MOBILE-FIRST MAX 820PX   -->
       <!-- ============================================================== -->
       <section id="page-pengaturan" class="spa-page hidden">
-        <div class="max-w-[820px] space-y-5">
+        <div class="max-w-[820px] space-y-4 sm:space-y-5">
           <!-- Header Pengaturan + Status Simpan -->
           <div class="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
             <div>
-              <h1 class="font-heading text-2xl font-extrabold tracking-[-0.025em] text-[#1E2F32]">Pengaturan</h1>
+              <h1 class="font-heading text-xl font-extrabold tracking-[-0.025em] text-[#1E2F32] sm:text-2xl">Pengaturan</h1>
               <p class="mt-0.5 text-sm text-[#4A5D60]">Sesuaikan profil pengguna, preferensi suara Bahasa Indonesia, dan sensitivitas deteksi.</p>
             </div>
             <span id="settings-save-status" class="inline-flex w-fit items-center gap-1.5 rounded-full bg-[#ECF5F4] px-3 py-1 text-xs font-semibold text-[#2D7A76]">
@@ -1053,22 +1053,22 @@
             </span>
           </div>
 
-          <form id="settings-form" class="space-y-5">
+          <form id="settings-form" class="space-y-4 sm:space-y-5">
             <!-- Kartu 1: Profil Pengguna -->
-            <div class="editorial-card p-6">
-              <div class="mb-5 flex items-center gap-3 border-b border-[#A7BCBD]/30 pb-4">
+            <div class="editorial-card p-4 sm:p-6">
+              <div class="mb-4 flex items-center gap-3 border-b border-[#A7BCBD]/30 pb-3.5 sm:mb-5 sm:pb-4">
                 <div class="flex h-9 w-9 shrink-0 items-center justify-center rounded-[12px] bg-[#ECF5F4] text-[#2D7A76]">
                   <i data-lucide="user-round" class="h-[18px] w-[18px]"></i>
                 </div>
                 <div>
                   <h2 class="font-heading text-base font-bold text-[#1E2F32]">Profil pengguna</h2>
-                  <p class="text-xs text-[#6E8184]">Ditampilkan pada ucapan sambutan Beranda dan panel navigasi.</p>
+                  <p class="text-sm text-[#6E8184] sm:text-xs">Ditampilkan pada ucapan sambutan Beranda dan panel navigasi.</p>
                 </div>
               </div>
 
               <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
                 <div>
-                  <label for="setting-full-name" class="mb-1.5 block text-xs font-semibold text-[#1E2F32]">Nama lengkap</label>
+                  <label for="setting-full-name" class="mb-1.5 block text-sm font-semibold text-[#1E2F32] sm:text-xs">Nama lengkap</label>
                   <input
                     id="setting-full-name"
                     type="text"
@@ -1076,41 +1076,41 @@
                     required
                     autocomplete="name"
                     placeholder="Pengguna IsyaratKu"
-                    class="w-full rounded-[12px] border border-[#A7BCBD]/45 bg-[#F9FAF7] px-3.5 py-2.5 text-sm text-[#1E2F32] transition focus:border-[#2D7A76] focus:bg-white focus:outline-none"
+                    class="min-h-[44px] w-full rounded-[12px] border border-[#A7BCBD]/45 bg-[#F9FAF7] px-3.5 py-2.5 text-base text-[#1E2F32] transition focus:border-[#2D7A76] focus:bg-white focus:outline-none sm:text-sm"
                   />
                 </div>
 
                 <div>
-                  <label for="setting-institution" class="mb-1.5 block text-xs font-semibold text-[#1E2F32]">Instansi / peran</label>
+                  <label for="setting-institution" class="mb-1.5 block text-sm font-semibold text-[#1E2F32] sm:text-xs">Instansi / peran</label>
                   <input
                     id="setting-institution"
                     type="text"
                     maxlength="120"
                     autocomplete="organization"
                     placeholder="Mahasiswa / Umum / Pendidik"
-                    class="w-full rounded-[12px] border border-[#A7BCBD]/45 bg-[#F9FAF7] px-3.5 py-2.5 text-sm text-[#1E2F32] transition focus:border-[#2D7A76] focus:bg-white focus:outline-none"
+                    class="min-h-[44px] w-full rounded-[12px] border border-[#A7BCBD]/45 bg-[#F9FAF7] px-3.5 py-2.5 text-base text-[#1E2F32] transition focus:border-[#2D7A76] focus:bg-white focus:outline-none sm:text-sm"
                   />
                 </div>
 
-                <!-- 7 Warna Avatar Coastal Harmonis (Kontras Teks Putih >= WCAG AA) -->
+                <!-- 7 Warna Avatar Coastal (Area sentuh >= 44px di mobile) -->
                 <div class="pt-1 md:col-span-2">
-                  <span class="mb-2.5 block text-xs font-semibold text-[#1E2F32]">Warna avatar inisial</span>
-                  <div class="flex flex-wrap items-center gap-4">
+                  <span class="mb-2.5 block text-sm font-semibold text-[#1E2F32] sm:text-xs">Warna avatar inisial</span>
+                  <div class="flex flex-wrap items-center gap-3.5 sm:gap-4">
                     <div
                       id="settings-avatar-preview"
-                      class="flex h-11 w-11 items-center justify-center rounded-full font-heading text-sm font-bold text-white"
+                      class="flex h-12 w-12 items-center justify-center rounded-full font-heading text-sm font-bold text-white sm:h-11 sm:w-11"
                       style="background-color: #2D7A76;"
                     >
                       PI
                     </div>
                     <div id="avatar-color-picker" class="flex flex-wrap items-center gap-2.5">
-                      <button type="button" data-color="#2D7A76" class="avatar-swatch selected h-8 w-8 rounded-full" style="background-color: #2D7A76;" aria-label="Deep Veranda"></button>
-                      <button type="button" data-color="#3B6E75" class="avatar-swatch h-8 w-8 rounded-full" style="background-color: #3B6E75;" aria-label="Ocean Teal"></button>
-                      <button type="button" data-color="#4A5D60" class="avatar-swatch h-8 w-8 rounded-full" style="background-color: #4A5D60;" aria-label="Dusty Slate"></button>
-                      <button type="button" data-color="#B84562" class="avatar-swatch h-8 w-8 rounded-full" style="background-color: #B84562;" aria-label="Muted Rose"></button>
-                      <button type="button" data-color="#B56B52" class="avatar-swatch h-8 w-8 rounded-full" style="background-color: #B56B52;" aria-label="Terracotta Soft"></button>
-                      <button type="button" data-color="#4B627F" class="avatar-swatch h-8 w-8 rounded-full" style="background-color: #4B627F;" aria-label="Slate Indigo"></button>
-                      <button type="button" data-color="#7D546F" class="avatar-swatch h-8 w-8 rounded-full" style="background-color: #7D546F;" aria-label="Warm Plum"></button>
+                      <button type="button" data-color="#2D7A76" class="avatar-swatch selected h-11 w-11 rounded-full sm:h-8 sm:w-8" style="background-color: #2D7A76;" aria-label="Deep Veranda"></button>
+                      <button type="button" data-color="#3B6E75" class="avatar-swatch h-11 w-11 rounded-full sm:h-8 sm:w-8" style="background-color: #3B6E75;" aria-label="Ocean Teal"></button>
+                      <button type="button" data-color="#4A5D60" class="avatar-swatch h-11 w-11 rounded-full sm:h-8 sm:w-8" style="background-color: #4A5D60;" aria-label="Dusty Slate"></button>
+                      <button type="button" data-color="#B84562" class="avatar-swatch h-11 w-11 rounded-full sm:h-8 sm:w-8" style="background-color: #B84562;" aria-label="Muted Rose"></button>
+                      <button type="button" data-color="#B56B52" class="avatar-swatch h-11 w-11 rounded-full sm:h-8 sm:w-8" style="background-color: #B56B52;" aria-label="Terracotta Soft"></button>
+                      <button type="button" data-color="#4B627F" class="avatar-swatch h-11 w-11 rounded-full sm:h-8 sm:w-8" style="background-color: #4B627F;" aria-label="Slate Indigo"></button>
+                      <button type="button" data-color="#7D546F" class="avatar-swatch h-11 w-11 rounded-full sm:h-8 sm:w-8" style="background-color: #7D546F;" aria-label="Warm Plum"></button>
                     </div>
                   </div>
                 </div>
@@ -1118,23 +1118,23 @@
             </div>
 
             <!-- Kartu 2: Preferensi Suara -->
-            <div class="editorial-card p-6">
-              <div class="mb-5 flex items-center gap-3 border-b border-[#A7BCBD]/30 pb-4">
+            <div class="editorial-card p-4 sm:p-6">
+              <div class="mb-4 flex items-center gap-3 border-b border-[#A7BCBD]/30 pb-3.5 sm:mb-5 sm:pb-4">
                 <div class="flex h-9 w-9 shrink-0 items-center justify-center rounded-[12px] bg-[#F4F3E8] text-[#2D7A76]">
                   <i data-lucide="volume-2" class="h-[18px] w-[18px]"></i>
                 </div>
                 <div>
                   <h2 class="font-heading text-base font-bold text-[#1E2F32]">Preferensi suara</h2>
-                  <p class="text-xs text-[#6E8184]">Menggunakan suara browser dengan prioritas Bahasa Indonesia.</p>
+                  <p class="text-sm text-[#6E8184] sm:text-xs">Menggunakan suara browser dengan prioritas Bahasa Indonesia.</p>
                 </div>
               </div>
 
               <div class="grid grid-cols-1 gap-5 md:grid-cols-2">
                 <div class="md:col-span-2">
-                  <label for="setting-tts-voice" class="mb-1.5 block text-xs font-semibold text-[#1E2F32]">Pilihan suara browser</label>
+                  <label for="setting-tts-voice" class="mb-1.5 block text-sm font-semibold text-[#1E2F32] sm:text-xs">Pilihan suara browser</label>
                   <select
                     id="setting-tts-voice"
-                    class="custom-select w-full rounded-[12px] border border-[#A7BCBD]/45 bg-[#F9FAF7] py-2.5 pl-3.5 text-sm text-[#1E2F32] transition focus:border-[#2D7A76] focus:bg-white focus:outline-none"
+                    class="custom-select min-h-[44px] w-full rounded-[12px] border border-[#A7BCBD]/45 bg-[#F9FAF7] py-2.5 pl-3.5 text-base text-[#1E2F32] transition focus:border-[#2D7A76] focus:bg-white focus:outline-none sm:text-sm"
                   >
                     <option value="">Otomatis (Prioritas Bahasa Indonesia)</option>
                   </select>
@@ -1142,11 +1142,11 @@
 
                 <div>
                   <div class="mb-2.5 flex items-center justify-between">
-                    <label for="setting-tts-rate" class="text-xs font-semibold text-[#1E2F32]">Kecepatan bicara</label>
+                    <label for="setting-tts-rate" class="text-sm font-semibold text-[#1E2F32] sm:text-xs">Kecepatan bicara</label>
                     <span id="setting-tts-rate-val" class="font-mono-tabular rounded-full bg-[#ECF5F4] px-2.5 py-0.5 text-xs font-semibold text-[#2D7A76]">1.0x</span>
                   </div>
-                  <input id="setting-tts-rate" type="range" min="0.5" max="1.5" step="0.1" value="1.0" class="isyarat-range" />
-                  <div class="font-mono-tabular mt-1.5 flex justify-between text-[11px] text-[#6E8184]">
+                  <input id="setting-tts-rate" type="range" min="0.5" max="1.5" step="0.1" value="1.0" class="isyarat-range my-2" />
+                  <div class="font-mono-tabular mt-1.5 flex justify-between text-xs text-[#6E8184]">
                     <span>0.5x</span>
                     <span>1.0x</span>
                     <span>1.5x</span>
@@ -1155,11 +1155,11 @@
 
                 <div>
                   <div class="mb-2.5 flex items-center justify-between">
-                    <label for="setting-tts-pitch" class="text-xs font-semibold text-[#1E2F32]">Nada suara</label>
+                    <label for="setting-tts-pitch" class="text-sm font-semibold text-[#1E2F32] sm:text-xs">Nada suara</label>
                     <span id="setting-tts-pitch-val" class="font-mono-tabular rounded-full bg-[#ECF5F4] px-2.5 py-0.5 text-xs font-semibold text-[#2D7A76]">1.0</span>
                   </div>
-                  <input id="setting-tts-pitch" type="range" min="0.5" max="1.5" step="0.1" value="1.0" class="isyarat-range" />
-                  <div class="font-mono-tabular mt-1.5 flex justify-between text-[11px] text-[#6E8184]">
+                  <input id="setting-tts-pitch" type="range" min="0.5" max="1.5" step="0.1" value="1.0" class="isyarat-range my-2" />
+                  <div class="font-mono-tabular mt-1.5 flex justify-between text-xs text-[#6E8184]">
                     <span>0.5</span>
                     <span>1.0</span>
                     <span>1.5</span>
@@ -1170,25 +1170,25 @@
                 <div class="flex items-center justify-between gap-4 rounded-[14px] border border-[#A7BCBD]/35 bg-[#F9FAF7] px-4 py-3.5 md:col-span-2">
                   <div>
                     <label for="setting-auto-speak" class="block cursor-pointer text-sm font-semibold text-[#1E2F32]">Bacakan Hasil Otomatis</label>
-                    <p class="mt-0.5 text-xs text-[#6E8184]">Otomatis membacakan teks setiap kali isyarat baru terdeteksi stabil.</p>
+                    <p class="mt-0.5 text-sm text-[#6E8184] sm:text-xs">Otomatis membacakan teks setiap kali isyarat baru terdeteksi stabil.</p>
                   </div>
-                  <label class="relative inline-flex shrink-0 cursor-pointer items-center">
+                  <label class="relative inline-flex min-h-[44px] min-w-[44px] shrink-0 cursor-pointer items-center justify-end">
                     <input id="setting-auto-speak" type="checkbox" role="switch" class="peer sr-only" aria-label="Bacakan Hasil Otomatis" />
-                    <span class="h-6 w-11 rounded-full bg-[#A7BCBD]/70 transition peer-checked:bg-[#2D7A76] peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-[#2D7A76] after:absolute after:left-0.5 after:top-0.5 after:h-5 after:w-5 after:rounded-full after:bg-white after:transition-transform peer-checked:after:translate-x-5"></span>
+                    <span class="relative h-6 w-11 rounded-full bg-[#A7BCBD]/70 transition peer-checked:bg-[#2D7A76] peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-[#2D7A76] after:absolute after:left-0.5 after:top-0.5 after:h-5 after:w-5 after:rounded-full after:bg-white after:transition-transform peer-checked:after:translate-x-5"></span>
                   </label>
                 </div>
 
                 <!-- Baris Uji Suara Sejajar dengan Contoh Kalimat Berlatar Lychee (#F4F3E8) -->
-                <div class="flex flex-col gap-3 rounded-[12px] border border-[#A7BCBD]/30 bg-[#F4F3E8] p-3 sm:flex-row sm:items-center md:col-span-2">
+                <div class="flex flex-col gap-3 rounded-[12px] border border-[#A7BCBD]/30 bg-[#F4F3E8] p-3.5 sm:flex-row sm:items-center sm:p-3 md:col-span-2">
                   <button
                     id="btn-test-tts"
                     type="button"
-                    class="inline-flex shrink-0 items-center justify-center gap-2 rounded-[10px] border border-[#6BB1AD]/50 bg-white px-4 py-2 text-xs font-semibold text-[#2D7A76] transition hover:bg-[#ECF5F4]"
+                    class="inline-flex min-h-[44px] w-full shrink-0 items-center justify-center gap-2 rounded-[10px] border border-[#6BB1AD]/50 bg-white px-4 py-2 text-sm font-semibold text-[#2D7A76] transition hover:bg-[#ECF5F4] sm:min-h-0 sm:w-auto sm:text-xs"
                   >
-                    <i data-lucide="play" class="h-3.5 w-3.5"></i>
+                    <i data-lucide="play" class="h-4 w-4 sm:h-3.5 sm:w-3.5"></i>
                     <span>Uji suara</span>
                   </button>
-                  <p class="text-xs leading-relaxed text-[#4A5D60]">
+                  <p class="text-sm leading-relaxed text-[#4A5D60] sm:text-xs">
                     Contoh: <em>"Halo, ini adalah uji coba suara dari aplikasi IsyaratKu."</em>
                   </p>
                 </div>
@@ -1196,14 +1196,14 @@
             </div>
 
             <!-- Kartu 3: Sensitivitas Deteksi & Model -->
-            <div class="editorial-card p-6">
-              <div class="mb-5 flex items-center gap-3 border-b border-[#A7BCBD]/30 pb-4">
+            <div class="editorial-card p-4 sm:p-6">
+              <div class="mb-4 flex items-center gap-3 border-b border-[#A7BCBD]/30 pb-3.5 sm:mb-5 sm:pb-4">
                 <div class="flex h-9 w-9 shrink-0 items-center justify-center rounded-[12px] bg-[#ECF5F4] text-[#2D7A76]">
                   <i data-lucide="sliders-horizontal" class="h-[18px] w-[18px]"></i>
                 </div>
                 <div>
                   <h2 class="font-heading text-base font-bold text-[#1E2F32]">Sensitivitas deteksi &amp; model</h2>
-                  <p class="text-xs text-[#6E8184]">Atur tingkat ketelitian deteksi gerakan tangan pada kamera.</p>
+                  <p class="text-sm text-[#6E8184] sm:text-xs">Atur tingkat ketelitian deteksi gerakan tangan pada kamera.</p>
                 </div>
               </div>
 
@@ -1211,7 +1211,7 @@
                 <!-- Field Teknis Server (Khusus Admin) -->
                 <div id="admin-server-config-fields" class="hidden grid grid-cols-1 gap-4 md:col-span-2 md:grid-cols-2">
                   <div>
-                    <label for="setting-backend-url" class="mb-1.5 flex items-center gap-1.5 text-xs font-semibold text-[#1E2F32]">
+                    <label for="setting-backend-url" class="mb-1.5 flex items-center gap-1.5 text-sm font-semibold text-[#1E2F32] sm:text-xs">
                       <span>URL Backend API / WebSocket</span>
                       <span class="rounded-full bg-[#FBF1F1] px-2 py-0.5 text-[10px] font-semibold text-[#B84562]">Admin</span>
                     </label>
@@ -1219,12 +1219,12 @@
                       id="setting-backend-url"
                       type="url"
                       placeholder="http://localhost:8000"
-                      class="font-mono-tabular w-full rounded-[12px] border border-[#A7BCBD]/45 bg-[#F9FAF7] px-3.5 py-2.5 text-xs text-[#1E2F32] transition focus:border-[#2D7A76] focus:bg-white focus:outline-none"
+                      class="font-mono-tabular min-h-[44px] w-full rounded-[12px] border border-[#A7BCBD]/45 bg-[#F9FAF7] px-3.5 py-2.5 text-sm text-[#1E2F32] transition focus:border-[#2D7A76] focus:bg-white focus:outline-none sm:text-xs"
                     />
                   </div>
 
                   <div>
-                    <label for="setting-model-path" class="mb-1.5 flex items-center gap-1.5 text-xs font-semibold text-[#1E2F32]">
+                    <label for="setting-model-path" class="mb-1.5 flex items-center gap-1.5 text-sm font-semibold text-[#1E2F32] sm:text-xs">
                       <span>Path model CV</span>
                       <span class="rounded-full bg-[#FBF1F1] px-2 py-0.5 text-[10px] font-semibold text-[#B84562]">Admin</span>
                     </label>
@@ -1232,19 +1232,19 @@
                       id="setting-model-path"
                       type="text"
                       placeholder="models/isyarat_model.pkl"
-                      class="font-mono-tabular w-full rounded-[12px] border border-[#A7BCBD]/45 bg-[#F9FAF7] px-3.5 py-2.5 text-xs text-[#1E2F32] transition focus:border-[#2D7A76] focus:bg-white focus:outline-none"
+                      class="font-mono-tabular min-h-[44px] w-full rounded-[12px] border border-[#A7BCBD]/45 bg-[#F9FAF7] px-3.5 py-2.5 text-sm text-[#1E2F32] transition focus:border-[#2D7A76] focus:bg-white focus:outline-none sm:text-xs"
                     />
-                    <p class="mt-1 text-[11px] text-[#6E8184]">Mendukung <code>.pkl</code>, <code>.joblib</code>, <code>.h5</code>, <code>.keras</code>, dan <code>.tflite</code> di folder <code>models/</code>.</p>
+                    <p class="mt-1 text-xs text-[#6E8184]">Mendukung <code>.pkl</code>, <code>.joblib</code>, <code>.h5</code>, <code>.keras</code>, dan <code>.tflite</code> di folder <code>models/</code>.</p>
                   </div>
                 </div>
 
                 <!-- Slider Ambang Batas Kepercayaan dengan Skala Matematis Proporsional -->
                 <div class="md:col-span-2">
                   <div class="mb-1.5 flex items-center justify-between gap-2">
-                    <label for="setting-confidence-threshold" class="text-xs font-semibold text-[#1E2F32]">Ambang batas kepercayaan</label>
+                    <label for="setting-confidence-threshold" class="text-sm font-semibold text-[#1E2F32] sm:text-xs">Ambang batas kepercayaan</label>
                     <span id="setting-confidence-val" class="font-mono-tabular rounded-full bg-[#ECF5F4] px-2.5 py-0.5 text-xs font-semibold text-[#2D7A76]">50%</span>
                   </div>
-                  <p id="confidence-helper" class="mb-3 text-xs text-[#6E8184]">
+                  <p id="confidence-helper" class="mb-3 text-sm text-[#6E8184] sm:text-xs">
                     Semakin tinggi nilai, deteksi makin ketat tetapi perlu gerakan yang lebih jelas.
                   </p>
                   <input
@@ -1255,13 +1255,13 @@
                     step="5"
                     value="50"
                     aria-describedby="confidence-helper"
-                    class="isyarat-range"
+                    class="isyarat-range my-2"
                   />
-                  <!-- Skala Matematis: 30% di 0%, 62% di 50%, 95% di 100% -->
+                  <!-- Skala Matematis Proporsional (Anti tabrakan di 360px) -->
                   <div class="font-mono-tabular relative mt-2 h-5 text-[11px] text-[#6E8184]">
-                    <span class="absolute left-0 top-0">30% Sensitif</span>
-                    <span class="absolute left-1/2 top-0 -translate-x-1/2">62% Seimbang</span>
-                    <span class="absolute right-0 top-0">95% Ketat</span>
+                    <span class="absolute left-0 top-0 whitespace-nowrap">30%<span class="hidden min-[400px]:inline"> Sensitif</span></span>
+                    <span class="absolute left-1/2 top-0 -translate-x-1/2 whitespace-nowrap">62%<span class="hidden min-[400px]:inline"> Seimbang</span></span>
+                    <span class="absolute right-0 top-0 whitespace-nowrap">95%<span class="hidden min-[400px]:inline"> Ketat</span></span>
                   </div>
                 </div>
               </div>
@@ -1272,7 +1272,7 @@
               <button
                 id="btn-save-settings"
                 type="submit"
-                class="inline-flex items-center gap-2 rounded-[12px] bg-[#2D7A76] px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-[#23615E]"
+                class="inline-flex min-h-[46px] w-full items-center justify-center gap-2 rounded-[12px] bg-[#2D7A76] px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-[#23615E] sm:w-auto"
               >
                 <i data-lucide="save" class="h-4 w-4"></i>
                 <span>Simpan pengaturan</span>
@@ -1303,9 +1303,9 @@
         </div>
 
         <div class="grid grid-cols-1 items-stretch gap-5 lg:grid-cols-[minmax(0,1.45fr)_minmax(320px,1fr)]">
-          <!-- Kolom Kiri: Preview Kamera Perekam (Light Standby) -->
-          <div class="editorial-card flex flex-col overflow-hidden p-4">
-            <div class="camera-stage relative aspect-[16/10] w-full flex-1 overflow-hidden">
+          <!-- Kolom Kiri: Preview Kamera Perekam (4:3 Mobile / 16:10 Desktop) -->
+          <div class="editorial-card flex flex-col overflow-hidden p-3.5 sm:p-4">
+            <div class="camera-stage relative aspect-[4/3] w-full max-w-full flex-1 overflow-hidden sm:aspect-[16/10]">
               <video
                 id="dataset-video"
                 class="video-mirror hidden h-full w-full object-cover"
@@ -1533,10 +1533,10 @@
       <button
         id="modal-dict-close"
         type="button"
-        class="absolute right-3.5 top-3.5 z-10 rounded-full border border-[#A7BCBD]/45 bg-white p-2 text-[#4A5D60] transition hover:bg-[#F9FAF7] hover:text-[#1E2F32]"
+        class="absolute right-3 top-3 z-10 inline-flex h-11 w-11 items-center justify-center rounded-full border border-[#A7BCBD]/45 bg-white text-[#4A5D60] transition hover:bg-[#F9FAF7] hover:text-[#1E2F32] sm:h-9 sm:w-9"
         aria-label="Tutup modal detail"
       >
-        <i data-lucide="x" class="h-4 w-4"></i>
+        <i data-lucide="x" class="h-5 w-5 sm:h-4 sm:w-4"></i>
       </button>
 
       <!-- Visual / Foto Besar di Bagian Atas Modal -->
@@ -1561,12 +1561,12 @@
           <ol id="modal-dict-steps" class="space-y-2 text-sm text-[#1E2F32]"></ol>
         </div>
 
-        <div class="mt-6 flex flex-wrap items-center justify-between gap-2.5 border-t border-[#A7BCBD]/30 pt-4">
-          <div class="flex items-center gap-2">
+        <div class="mt-6 flex flex-col gap-3 border-t border-[#A7BCBD]/30 pt-4 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
+          <div class="grid grid-cols-2 gap-2 sm:flex sm:items-center">
             <button
               id="modal-dict-prev"
               type="button"
-              class="inline-flex items-center gap-1 rounded-[12px] border border-[#A7BCBD]/45 bg-white px-3 py-2 text-xs font-semibold text-[#1E2F32] transition hover:bg-[#F9FAF7]"
+              class="inline-flex min-h-[44px] items-center justify-center gap-1 rounded-[12px] border border-[#A7BCBD]/45 bg-white px-3 py-2 text-sm font-semibold text-[#1E2F32] transition hover:bg-[#F9FAF7] sm:min-h-0 sm:text-xs"
             >
               <i data-lucide="chevron-left" class="h-4 w-4"></i>
               <span>Sebelumnya</span>
@@ -1574,7 +1574,7 @@
             <button
               id="modal-dict-next"
               type="button"
-              class="inline-flex items-center gap-1 rounded-[12px] border border-[#A7BCBD]/45 bg-white px-3 py-2 text-xs font-semibold text-[#1E2F32] transition hover:bg-[#F9FAF7]"
+              class="inline-flex min-h-[44px] items-center justify-center gap-1 rounded-[12px] border border-[#A7BCBD]/45 bg-white px-3 py-2 text-sm font-semibold text-[#1E2F32] transition hover:bg-[#F9FAF7] sm:min-h-0 sm:text-xs"
             >
               <span>Berikutnya</span>
               <i data-lucide="chevron-right" class="h-4 w-4"></i>
@@ -1586,7 +1586,7 @@
             <button
               id="modal-dict-upload-btn"
               type="button"
-              class="hidden items-center gap-1.5 rounded-[12px] border border-[#E5A9A9]/70 bg-[#FBF1F1] px-3.5 py-2 text-xs font-semibold text-[#B84562] transition hover:bg-[#f7e4e4]"
+              class="hidden min-h-[44px] flex-1 items-center justify-center gap-1.5 rounded-[12px] border border-[#E5A9A9]/70 bg-[#FBF1F1] px-3.5 py-2 text-sm font-semibold text-[#B84562] transition hover:bg-[#f7e4e4] sm:min-h-0 sm:flex-none sm:text-xs"
               title="Unggah foto atau video peragaan (Khusus Admin)"
             >
               <i data-lucide="image-plus" class="h-4 w-4"></i>
@@ -1595,7 +1595,7 @@
             <button
               id="modal-dict-practice-btn"
               type="button"
-              class="inline-flex items-center gap-1.5 rounded-[12px] border border-[#A7BCBD]/45 bg-white px-3.5 py-2 text-xs font-semibold text-[#1E2F32] transition hover:border-[#6BB1AD] hover:bg-[#ECF5F4] hover:text-[#2D7A76]"
+              class="inline-flex min-h-[44px] flex-1 items-center justify-center gap-1.5 rounded-[12px] border border-[#A7BCBD]/45 bg-white px-3.5 py-2 text-sm font-semibold text-[#1E2F32] transition hover:border-[#6BB1AD] hover:bg-[#ECF5F4] hover:text-[#2D7A76] sm:min-h-0 sm:flex-none sm:text-xs"
             >
               <i data-lucide="camera" class="h-4 w-4 text-[#2D7A76]"></i>
               <span>Coba di kamera</span>
@@ -1603,7 +1603,7 @@
             <button
               id="modal-dict-speak-btn"
               type="button"
-              class="inline-flex items-center gap-1.5 rounded-[12px] bg-[#2D7A76] px-4 py-2 text-xs font-semibold text-white transition hover:bg-[#23615E]"
+              class="inline-flex min-h-[44px] flex-1 items-center justify-center gap-1.5 rounded-[12px] bg-[#2D7A76] px-4 py-2 text-sm font-semibold text-white transition hover:bg-[#23615E] sm:min-h-0 sm:flex-none sm:text-xs"
             >
               <i data-lucide="volume-2" class="h-4 w-4"></i>
               <span>Dengarkan</span>
@@ -1669,10 +1669,10 @@
       <button
         id="admin-login-close"
         type="button"
-        class="absolute right-4 top-4 rounded-full p-1.5 text-[#6E8184] transition hover:bg-[#F9FAF7] hover:text-[#1E2F32]"
+        class="absolute right-3 top-3 inline-flex h-11 w-11 items-center justify-center rounded-full text-[#6E8184] transition hover:bg-[#F9FAF7] hover:text-[#1E2F32] sm:h-9 sm:w-9"
         aria-label="Tutup modal login Admin"
       >
-        <i data-lucide="x" class="h-4 w-4"></i>
+        <i data-lucide="x" class="h-5 w-5 sm:h-4 sm:w-4"></i>
       </button>
 
       <div class="flex items-center gap-3">
@@ -1731,8 +1731,51 @@
     </div>
   </div>
 
-  <!-- Container Toast Notification -->
-  <div id="toast-container" class="pointer-events-none fixed bottom-5 right-5 z-50 flex max-w-sm flex-col gap-2.5" aria-live="polite"></div>
+  <!-- ====================================================================== -->
+  <!-- BOTTOM NAVIGATION BAR MOBILE (Ramah Jempol, >= 44px, Safe-Area Aware)  -->
+  <!-- ====================================================================== -->
+  <nav
+    id="mobile-bottom-nav"
+    class="mobile-bottom-nav fixed inset-x-0 bottom-0 z-30 border-t border-[#A7BCBD]/35 bg-white/95 lg:hidden"
+    aria-label="Navigasi Cepat Mobile"
+  >
+    <div class="mx-auto grid max-w-lg grid-cols-5 px-1 py-1">
+      <a href="#beranda" data-route="beranda" class="mobile-nav-item active flex flex-col items-center justify-center gap-0.5 rounded-[12px] py-1.5 text-[11px] font-medium">
+        <span class="mobile-nav-pill flex h-7 w-11 items-center justify-center rounded-full">
+          <i data-lucide="home" class="h-[18px] w-[18px]"></i>
+        </span>
+        <span>Beranda</span>
+      </a>
+      <a href="#penerjemah" data-route="penerjemah" class="mobile-nav-item flex flex-col items-center justify-center gap-0.5 rounded-[12px] py-1.5 text-[11px] font-medium">
+        <span class="mobile-nav-pill flex h-7 w-11 items-center justify-center rounded-full">
+          <i data-lucide="camera" class="h-[18px] w-[18px]"></i>
+        </span>
+        <span>Terjemah</span>
+      </a>
+      <a href="#kamus" data-route="kamus" class="mobile-nav-item flex flex-col items-center justify-center gap-0.5 rounded-[12px] py-1.5 text-[11px] font-medium">
+        <span class="mobile-nav-pill flex h-7 w-11 items-center justify-center rounded-full">
+          <i data-lucide="book-open" class="h-[18px] w-[18px]"></i>
+        </span>
+        <span>Kamus</span>
+      </a>
+      <a href="#riwayat" data-route="riwayat" class="mobile-nav-item relative flex flex-col items-center justify-center gap-0.5 rounded-[12px] py-1.5 text-[11px] font-medium">
+        <span class="mobile-nav-pill relative flex h-7 w-11 items-center justify-center rounded-full">
+          <i data-lucide="history" class="h-[18px] w-[18px]"></i>
+          <span id="mobile-bottom-history-badge" class="font-mono-tabular hidden absolute -right-0.5 -top-0.5 min-w-[16px] rounded-full bg-[#E6748E] px-1 text-center text-[9px] font-bold leading-4 text-white">0</span>
+        </span>
+        <span>Riwayat</span>
+      </a>
+      <a href="#pengaturan" data-route="pengaturan" class="mobile-nav-item flex flex-col items-center justify-center gap-0.5 rounded-[12px] py-1.5 text-[11px] font-medium">
+        <span class="mobile-nav-pill flex h-7 w-11 items-center justify-center rounded-full">
+          <i data-lucide="settings" class="h-[18px] w-[18px]"></i>
+        </span>
+        <span>Atur</span>
+      </a>
+    </div>
+  </nav>
+
+  <!-- Container Toast Notification (Diangkat di atas Bottom Nav pada layar mobile) -->
+  <div id="toast-container" class="pointer-events-none fixed bottom-20 left-3.5 right-3.5 z-50 flex flex-col gap-2.5 sm:left-auto sm:right-5 sm:max-w-sm lg:bottom-5" aria-live="polite"></div>
 
   <!-- Application Logic -->
   <script src="/static/js/app.js?v={{ asset_v | default(1) }}"></script>
