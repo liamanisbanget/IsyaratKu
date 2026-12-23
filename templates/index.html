@@ -1488,24 +1488,46 @@
           <form id="admin-change-password-form" class="grid grid-cols-1 gap-4 sm:grid-cols-3 sm:items-end">
             <div>
               <label for="admin-current-password" class="mb-1.5 block text-xs font-semibold text-[#1E2F32]">Password saat ini</label>
-              <input
-                id="admin-current-password"
-                type="password"
-                required
-                autocomplete="current-password"
-                class="w-full rounded-[12px] border border-[#A7BCBD]/45 bg-[#F9FAF7] px-3.5 py-2.5 text-sm text-[#1E2F32] transition focus:border-[#2D7A76] focus:bg-white focus:outline-none"
-              />
+              <div class="relative">
+                <input
+                  id="admin-current-password"
+                  type="password"
+                  required
+                  autocomplete="current-password"
+                  class="min-h-[44px] w-full rounded-[12px] border border-[#A7BCBD]/45 bg-[#F9FAF7] py-2.5 pl-3.5 pr-11 text-base text-[#1E2F32] transition focus:border-[#2D7A76] focus:bg-white focus:outline-none sm:text-sm"
+                />
+                <button
+                  type="button"
+                  data-toggle-password="admin-current-password"
+                  aria-label="Tampilkan password saat ini"
+                  aria-pressed="false"
+                  class="absolute right-0.5 top-1/2 inline-flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-[10px] text-[#6E8184] transition hover:text-[#2D7A76]"
+                >
+                  <i data-lucide="eye" class="h-4 w-4"></i>
+                </button>
+              </div>
             </div>
             <div>
               <label for="admin-new-password" class="mb-1.5 block text-xs font-semibold text-[#1E2F32]">Password baru (min. 6 karakter)</label>
-              <input
-                id="admin-new-password"
-                type="password"
-                required
-                minlength="6"
-                autocomplete="new-password"
-                class="w-full rounded-[12px] border border-[#A7BCBD]/45 bg-[#F9FAF7] px-3.5 py-2.5 text-sm text-[#1E2F32] transition focus:border-[#2D7A76] focus:bg-white focus:outline-none"
-              />
+              <div class="relative">
+                <input
+                  id="admin-new-password"
+                  type="password"
+                  required
+                  minlength="6"
+                  autocomplete="new-password"
+                  class="min-h-[44px] w-full rounded-[12px] border border-[#A7BCBD]/45 bg-[#F9FAF7] py-2.5 pl-3.5 pr-11 text-base text-[#1E2F32] transition focus:border-[#2D7A76] focus:bg-white focus:outline-none sm:text-sm"
+                />
+                <button
+                  type="button"
+                  data-toggle-password="admin-new-password"
+                  aria-label="Tampilkan password baru"
+                  aria-pressed="false"
+                  class="absolute right-0.5 top-1/2 inline-flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-[10px] text-[#6E8184] transition hover:text-[#2D7A76]"
+                >
+                  <i data-lucide="eye" class="h-4 w-4"></i>
+                </button>
+              </div>
             </div>
             <div>
               <button
@@ -1699,19 +1721,32 @@
             required
             autocomplete="username"
             placeholder="admin"
-            class="w-full rounded-[12px] border border-[#A7BCBD]/45 bg-[#F9FAF7] px-3.5 py-2.5 text-sm text-[#1E2F32] transition focus:border-[#2D7A76] focus:bg-white focus:outline-none"
+            class="min-h-[44px] w-full rounded-[12px] border border-[#A7BCBD]/45 bg-[#F9FAF7] px-3.5 py-2.5 text-base text-[#1E2F32] transition focus:border-[#2D7A76] focus:bg-white focus:outline-none sm:text-sm"
           />
         </div>
         <div>
           <label for="admin-login-password" class="mb-1.5 block text-xs font-semibold text-[#1E2F32]">Password</label>
-          <input
-            id="admin-login-password"
-            type="password"
-            required
-            autocomplete="current-password"
-            placeholder="Masukkan password Admin"
-            class="w-full rounded-[12px] border border-[#A7BCBD]/45 bg-[#F9FAF7] px-3.5 py-2.5 text-sm text-[#1E2F32] transition focus:border-[#2D7A76] focus:bg-white focus:outline-none"
-          />
+          <div class="relative">
+            <input
+              id="admin-login-password"
+              type="password"
+              required
+              autocomplete="current-password"
+              placeholder="Masukkan password Admin"
+              class="min-h-[44px] w-full rounded-[12px] border border-[#A7BCBD]/45 bg-[#F9FAF7] py-2.5 pl-3.5 pr-12 text-base text-[#1E2F32] transition focus:border-[#2D7A76] focus:bg-white focus:outline-none sm:text-sm"
+            />
+            <button
+              id="btn-toggle-admin-password"
+              type="button"
+              data-toggle-password="admin-login-password"
+              aria-label="Tampilkan password"
+              aria-pressed="false"
+              title="Tampilkan / sembunyikan password"
+              class="absolute right-0.5 top-1/2 inline-flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-[10px] text-[#6E8184] transition hover:text-[#2D7A76]"
+            >
+              <i data-lucide="eye" class="h-[18px] w-[18px]"></i>
+            </button>
+          </div>
         </div>
         <div class="flex items-center justify-end gap-2.5 pt-2">
           <button

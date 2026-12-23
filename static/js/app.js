@@ -995,6 +995,19 @@
     renderDictionary();
   }
 
+  function setPasswordVisibility(inputId, visible) {
+    const input = document.getElementById(inputId);
+    if (!input) return;
+    input.type = visible ? 'text' : 'password';
+    const toggleBtn = document.querySelector(`[data-toggle-password="${inputId}"]`);
+    if (toggleBtn) {
+      toggleBtn.setAttribute('aria-pressed', visible ? 'true' : 'false');
+      toggleBtn.setAttribute('aria-label', visible ? 'Sembunyikan password' : 'Tampilkan password');
+      toggleBtn.innerHTML = `<i data-lucide="${visible ? 'eye-off' : 'eye'}" class="h-[18px] w-[18px]"></i>`;
+      if (window.lucide) window.lucide.createIcons({ nodes: [toggleBtn] });
+    }
+  }
+
   function openAdminLoginModal(noticeMessage = '') {
     const modal = document.getElementById('admin-login-modal');
     const errEl = document.getElementById('admin-login-error');
@@ -1010,6 +1023,7 @@
       }
     }
     if (passInput) passInput.value = '';
+    setPasswordVisibility('admin-login-password', false);
     modal?.classList.remove('hidden');
     modal?.classList.add('flex');
     if (userInput) {
@@ -1022,6 +1036,7 @@
     const modal = document.getElementById('admin-login-modal');
     modal?.classList.add('hidden');
     modal?.classList.remove('flex');
+    setPasswordVisibility('admin-login-password', false);
     state.pendingAdminRoute = null;
   }
 
@@ -3491,6 +3506,18 @@
     });
     document.getElementById('admin-login-form')?.addEventListener('submit', handleAdminLoginSubmit);
     document.getElementById('admin-change-password-form')?.addEventListener('submit', handleAdminChangePassword);
+
+    // Toggle lihat / sembunyikan password pada modal Login & Ubah Password Admin
+    document.querySelectorAll('[data-toggle-password]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const targetId = btn.dataset.togglePassword;
+        const input = targetId ? document.getElementById(targetId) : null;
+        if (!input) return;
+        const nextVisible = input.type === 'password';
+        setPasswordVisibility(targetId, nextVisible);
+        input.focus();
+      });
+    });
 
     // Tutup modal / drawer via tombol Escape & navigasi flashcard via panah kiri/kanan
     document.addEventListener('keydown', (e) => {
