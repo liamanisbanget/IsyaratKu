@@ -1515,13 +1515,39 @@
     }
   }
 
+  async function safePlayVideo(video) {
+    if (!video) return;
+    // Pastikan atribut wajib autoplay mobile (Android Chrome & iOS Safari) aktif
+    video.muted = true;
+    video.playsInline = true;
+    try {
+      await video.play();
+    } catch (err) {
+      // Pada Chrome Android, atribut autoplay + pemanggilan video.play() berdekatan
+      // dapat memicu AbortError yang tidak berbahaya saat stream sebenarnya sudah berjalan.
+      if (err?.name === 'AbortError') {
+        await new Promise((resolve) => setTimeout(resolve, 120));
+        if (video.srcObject && video.paused) {
+          try {
+            await video.play();
+          } catch (retryErr) {
+            if (retryErr?.name !== 'AbortError') throw retryErr;
+          }
+        }
+        return;
+      }
+      throw err;
+    }
+  }
+
   async function requestCameraStream(selectedDeviceId) {
     const attempts = [];
     if (selectedDeviceId) {
       attempts.push({ deviceId: { exact: selectedDeviceId }, width: { ideal: 640 }, height: { ideal: 480 } });
       attempts.push({ deviceId: { exact: selectedDeviceId } });
     } else {
-      // Coba resolusi paling kompatibel dulu untuk semua webcam laptop/USB Windows
+      // Prioritaskan kamera depan (selfie) pada HP, lalu fallback kompatibel untuk semua webcam
+      attempts.push({ facingMode: { ideal: 'user' }, width: { ideal: 640 }, height: { ideal: 480 } });
       attempts.push({ width: { ideal: 640 }, height: { ideal: 480 } });
       attempts.push(true);
     }
@@ -1562,6 +1588,7 @@
   }
 
   async function startCamera() {
+    if (state.cameraStarting) return;
     const errorBanner = document.getElementById('camera-error-banner');
     const errorMsg = document.getElementById('camera-error-message');
     errorBanner?.classList.add('hidden');
@@ -1573,8 +1600,8 @@
         window.location.hostname !== '127.0.0.1';
       if (errorMsg) {
         errorMsg.textContent = isInsecureOrigin
-          ? `Browser memblokir kamera pada alamat ${window.location.origin}. Buka aplikasi melalui http://localhost:8000 atau http://127.0.0.1:8000.`
-          : 'Browser ini tidak mendukung akses webcam (getUserMedia). Gunakan Chrome/Edge versi terbaru melalui http://localhost:8000.';
+          ? `Browser memblokir kamera pada alamat ${window.location.origin}. Buka aplikasi melalui HTTPS atau http://localhost:8000.`
+          : 'Browser ini tidak mendukung akses webcam (getUserMedia). Gunakan Chrome/Edge versi terbaru.';
       }
       errorBanner?.classList.remove('hidden');
       showToast('Browser memblokir atau tidak mendukung akses kamera.', 'error');
@@ -1585,7 +1612,17 @@
       stopDatasetCamera();
     }
 
+    state.cameraStarting = true;
+    const startBtnEl = document.getElementById('btn-start-camera');
+    startBtnEl?.setAttribute('disabled', 'true');
+
     try {
+      // Hentikan stream lama terlebih dahulu bila masih tersisa agar tidak bentrok
+      if (state.mediaStream) {
+        state.mediaStream.getTracks().forEach((track) => track.stop());
+        state.mediaStream = null;
+      }
+
       const selectedDeviceId = document.getElementById('camera-device-select')?.value || '';
       const stream = await requestCameraStream(selectedDeviceId);
 
@@ -1596,7 +1633,7 @@
       if (video) {
         video.srcObject = stream;
         video.classList.remove('hidden');
-        await video.play();
+        await safePlayVideo(video);
       }
       document.getElementById('landmark-overlay-canvas')?.classList.remove('hidden');
 
@@ -1624,18 +1661,21 @@
 
       if (state.modelLoaded) {
         showToast('Kamera aktif. Deteksi real-time dimulai.', 'success');
+      } else if (!state.backendOnline) {
+        showToast('Kamera aktif (Server AI belum terhubung).', 'warning');
       } else {
         showToast('Kamera aktif. Menunggu integrasi model CV pada backend Python.', 'warning');
       }
     } catch (err) {
       state.cameraActive = false;
+      startBtnEl?.removeAttribute('disabled');
       let reason = `Tidak dapat mengakses kamera (${err?.name || 'Error'}: ${err?.message || 'Kesalahan tidak diketahui'}).`;
       if (err?.name === 'NotAllowedError' || err?.name === 'PermissionDeniedError') {
         reason = 'Izin akses kamera ditolak. Klik ikon gembok/kamera di sebelah kiri alamat URL browser lalu pilih "Izinkan / Allow" untuk Kamera, kemudian coba lagi.';
       } else if (err?.name === 'NotFoundError' || err?.name === 'DevicesNotFoundError') {
-        reason = 'Perangkat webcam tidak terdeteksi oleh browser. Pastikan kabel webcam USB terpasang dan aktif di Windows Settings → Privacy & Security → Camera.';
+        reason = 'Perangkat webcam tidak terdeteksi oleh browser. Pastikan kamera terpasang dan izin kamera aktif.';
       } else if (err?.name === 'NotReadableError' || err?.name === 'TrackStartError') {
-        reason = 'Kamera sedang digunakan oleh aplikasi lain (misal Zoom, OBS, Camera Windows, atau tab lain), atau driver webcam sedang sibuk. Tutup aplikasi lain yang memakai kamera lalu coba lagi.';
+        reason = 'Kamera sedang digunakan oleh aplikasi lain (misal Zoom, OBS, Camera, atau tab lain), atau kamera sedang sibuk. Tutup aplikasi lain lalu coba lagi.';
       }
 
       if (errorMsg) errorMsg.textContent = reason;
@@ -1647,6 +1687,8 @@
         diagCam.className = 'mt-1 text-xs font-bold text-red-600';
       }
       showToast(`Gagal mengaktifkan kamera (${err?.name || 'Error'}).`, 'error');
+    } finally {
+      state.cameraStarting = false;
     }
   }
 
@@ -2766,7 +2808,7 @@
       if (video) {
         video.srcObject = stream;
         video.classList.remove('hidden');
-        await video.play();
+        await safePlayVideo(video);
       }
       document.getElementById('dataset-overlay-canvas')?.classList.remove('hidden');
       document.getElementById('dataset-camera-placeholder')?.classList.add('hidden');
@@ -3147,6 +3189,8 @@
     document.getElementById('camera-device-select')?.addEventListener('change', async () => {
       if (state.cameraActive) {
         stopCamera();
+        // Beri jeda singkat agar hardware kamera Android selesai melepas kamera sebelumnya
+        await new Promise((resolve) => setTimeout(resolve, 180));
         await startCamera();
       }
     });
