@@ -1422,8 +1422,18 @@
     const pillWs = document.getElementById('diag-pill-ws');
 
     if (waitingBanner) {
-      // Tampilkan banner status eksplisit saat kamera aktif tetapi model belum dimuat
+      // Tampilkan banner status eksplisit saat kamera aktif tetapi backend offline atau model belum dimuat
       waitingBanner.classList.toggle('hidden', !(state.cameraActive && !state.modelLoaded));
+      const waitMsg = document.getElementById('model-waiting-message');
+      if (waitMsg) {
+        if (!state.backendOnline) {
+          waitMsg.innerHTML =
+            '<span class="font-semibold text-amber-950">Server AI belum terhubung:</span> Hubungkan backend Python (Hugging Face Spaces / Railway) di env <code>ISYARATKU_BACKEND_URL</code> Vercel agar deteksi otomatis aktif.';
+        } else {
+          waitMsg.innerHTML =
+            '<span class="font-semibold text-amber-950">Model belum dimuat:</span> Kamera aktif — menunggu file model di folder <code>models/</code>.';
+        }
+      }
     }
 
     if (diagCam) {
