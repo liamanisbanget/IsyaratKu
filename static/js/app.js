@@ -101,9 +101,10 @@
           ></video>
         `;
       }
+      const previewSrc = media.url.includes('#') ? media.url : `${media.url}#t=0.001`;
       return `
         <video
-          src="${escapeHtml(media.url)}"
+          src="${escapeHtml(previewSrc)}"
           autoplay
           loop
           muted
@@ -689,7 +690,31 @@
     dictFilter: 'Semua',
     dictQuery: '',
     dictFilteredIds: [],
-    customKamusImages: {},
+    customKamusImages: {
+      'halo': { url: '/static/images/kamus/halo.mp4', type: 'video' },
+      'terima-kasih': { url: '/static/images/kamus/terima-kasih.mp4', type: 'video' },
+      'tolong': { url: '/static/images/kamus/tolong.jpeg', type: 'image' },
+      'maaf': { url: '/static/images/kamus/maaf.mp4', type: 'video' },
+      'sama-sama': { url: '/static/images/kamus/sama-sama.mp4', type: 'video' },
+      'apa-kabar': { url: '/static/images/kamus/apa-kabar.mp4', type: 'video' },
+      'saya': { url: '/static/images/kamus/saya.jpeg', type: 'image' },
+      'kamu': { url: '/static/images/kamus/kamu.mp4', type: 'video' },
+      'cinta': { url: '/static/images/kamus/cinta.jpeg', type: 'image' },
+      'selamat-pagi': { url: '/static/images/kamus/selamat-pagi.mp4', type: 'video' },
+      'angka-1': { url: '/static/images/kamus/angka-1.jpeg', type: 'image' },
+      'angka-2': { url: '/static/images/kamus/angka-2.jpeg', type: 'image' },
+      'angka-3': { url: '/static/images/kamus/angka-3.jpeg', type: 'image' },
+      'angka-4': { url: '/static/images/kamus/angka-4.jpeg', type: 'image' },
+      'angka-5': { url: '/static/images/kamus/angka-5.jpeg', type: 'image' },
+      'angka-6': { url: '/static/images/kamus/angka-6.jpeg', type: 'image' },
+      'angka-7': { url: '/static/images/kamus/angka-7.jpeg', type: 'image' },
+      'angka-8': { url: '/static/images/kamus/angka-8.jpeg', type: 'image' },
+      'angka-9': { url: '/static/images/kamus/angka-9.jpeg', type: 'image' },
+      'angka-10': { url: '/static/images/kamus/angka-10.jpeg', type: 'image' },
+      ...(window.__ISYARATKU_STATIC_KAMUS_MEDIA__ && typeof window.__ISYARATKU_STATIC_KAMUS_MEDIA__ === 'object'
+        ? window.__ISYARATKU_STATIC_KAMUS_MEDIA__
+        : {}),
+    },
     historyFilter: 'Semua',
     historyQuery: '',
     availableVoices: [],
@@ -2429,7 +2454,7 @@
       if (!res.ok) return;
       const data = await res.json();
       if (data && typeof data.images === 'object') {
-        state.customKamusImages = data.images;
+        state.customKamusImages = { ...state.customKamusImages, ...data.images };
         renderDictionary();
         if (state.activeModalItem) {
           openDictionaryModal(state.activeModalItem.id);

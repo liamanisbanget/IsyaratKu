@@ -33,7 +33,27 @@ fs.mkdirSync(OUT_DIR, { recursive: true });
 let html = fs.readFileSync(TEMPLATE_FILE, 'utf-8');
 html = html.replace(/\{\{\s*asset_v\s*\|\s*default\(1\)\s*\}\}/g, buildVersion);
 
-const runtimeConfigScript = `  <script>window.__ISYARATKU_BACKEND_URL__ = ${JSON.stringify(backendUrl)};</script>\n`;
+// Scan otomatis seluruh foto & video di static/images/kamus/ agar langsung tampil di Vercel tanpa backend
+const kamusDir = path.join(STATIC_SRC, 'images', 'kamus');
+const staticKamusMedia = {};
+const videoExts = new Set(['.mp4', '.webm', '.mov']);
+const imageExts = new Set(['.jpg', '.jpeg', '.png', '.webp']);
+if (fs.existsSync(kamusDir)) {
+  for (const fileName of fs.readdirSync(kamusDir)) {
+    const ext = path.extname(fileName).toLowerCase();
+    const stem = path.basename(fileName, ext).toLowerCase();
+    if (!stem) continue;
+    if (videoExts.has(ext)) {
+      staticKamusMedia[stem] = { url: `/static/images/kamus/${fileName}`, type: 'video' };
+    } else if (imageExts.has(ext) && !staticKamusMedia[stem]) {
+      staticKamusMedia[stem] = { url: `/static/images/kamus/${fileName}`, type: 'image' };
+    }
+  }
+}
+
+const runtimeConfigScript =
+  `  <script>window.__ISYARATKU_BACKEND_URL__ = ${JSON.stringify(backendUrl)};` +
+  `window.__ISYARATKU_STATIC_KAMUS_MEDIA__ = ${JSON.stringify(staticKamusMedia)};</script>\n`;
 const appScriptMarker = '  <!-- Application Logic -->';
 if (html.includes(appScriptMarker)) {
   html = html.replace(appScriptMarker, `${runtimeConfigScript}${appScriptMarker}`);
