@@ -1077,7 +1077,14 @@
         credentials: 'include',
         body: JSON.stringify({ username, password }),
       });
-      const data = await res.json().catch(() => ({}));
+      const contentType = res.headers.get('content-type') || '';
+      const isJson = contentType.includes('application/json');
+      const data = isJson ? await res.json().catch(() => ({})) : {};
+      if (res.status === 404 || res.status === 405 || !isJson) {
+        throw new Error(
+          'Server backend Python belum terhubung. Hubungkan backend (Hugging Face Spaces / Railway) di env ISYARATKU_BACKEND_URL Vercel agar Login Admin & deteksi AI aktif.'
+        );
+      }
       if (!res.ok) {
         throw new Error(data.detail || 'Username atau password Admin salah.');
       }
