@@ -35,7 +35,7 @@
         ? window.location.origin
         : 'http://localhost:8000'),
     model_path: 'models/isyarat_model.h5',
-    confidence_threshold: 0.75,
+    confidence_threshold: 0.55,
   };
 
   const ROUTE_TITLES = {
@@ -671,6 +671,11 @@
     activeMode: 'BISINDO',
     history: [],
     backendOnline: false,
+    browserAiMode: false,
+    browserAiReady: false,
+    browserAiLoading: false,
+    browserAiTimer: null,
+    browserAiBusy: false,
     modelLoaded: false,
     modelFile: null,
     modelLabels: new Set(),
@@ -1082,7 +1087,7 @@
       const data = isJson ? await res.json().catch(() => ({})) : {};
       if (res.status === 404 || res.status === 405 || !isJson) {
         throw new Error(
-          'Server backend Python belum terhubung. Hubungkan backend (Hugging Face Spaces / Railway) di env ISYARATKU_BACKEND_URL Vercel agar Login Admin & deteksi AI aktif.'
+          'Mode Admin (Perekam Dataset & Kelola Media) hanya tersedia pada server Python lokal. Penerjemah Isyarat, Kamus, Riwayat, dan Suara tetap aktif langsung di browser.'
         );
       }
       if (!res.ok) {
@@ -1333,11 +1338,13 @@
   // Status Kesehatan Backend & Model CV
   // --------------------------------------------------------------------------
   async function checkBackendHealth() {
+    const prevKey = `${state.backendOnline}:${state.browserAiMode}:${state.modelLoaded}:${state.modelLabels.size}`;
     try {
       const res = await fetch(`${getApiBaseUrl()}/api/health`, { cache: 'no-store' });
       if (!res.ok) throw new Error('HTTP error');
       const data = await res.json();
       state.backendOnline = data.status === 'online';
+      state.browserAiMode = false;
       state.modelLoaded = Boolean(data.model_loaded);
       state.modelFile = data.model_file || null;
       state.modelLabels = new Set(
@@ -1346,14 +1353,38 @@
       state.mediapipeReady = Boolean(data.mediapipe_ready);
     } catch {
       state.backendOnline = false;
-      state.modelLoaded = false;
-      state.modelFile = null;
-      state.modelLabels = new Set();
-      state.mediapipeReady = false;
+      // Fallback otomatis ke AI Browser (MediaPipe Web + MLP web_model.json) saat backend Python tidak ada (mis. Vercel)
+      if (window.IsyaratWebAI) {
+        try {
+          const info = await window.IsyaratWebAI.loadModel();
+          state.browserAiMode = true;
+          state.modelLoaded = Boolean(info && info.loaded);
+          state.modelFile = 'static/models/web_model.json (AI Browser)';
+          state.modelLabels = new Set(
+            Array.isArray(info?.labels) ? info.labels.map((l) => String(l).trim().toLowerCase()) : []
+          );
+          state.mediapipeReady = true;
+        } catch {
+          state.browserAiMode = false;
+          state.modelLoaded = false;
+          state.modelFile = null;
+          state.modelLabels = new Set();
+          state.mediapipeReady = false;
+        }
+      } else {
+        state.browserAiMode = false;
+        state.modelLoaded = false;
+        state.modelFile = null;
+        state.modelLabels = new Set();
+        state.mediapipeReady = false;
+      }
     }
 
     renderSystemStatusUI();
-    renderDictionary();
+    const nextKey = `${state.backendOnline}:${state.browserAiMode}:${state.modelLoaded}:${state.modelLabels.size}`;
+    if (nextKey !== prevKey) {
+      renderDictionary();
+    }
   }
 
   function renderSystemStatusUI() {
@@ -1363,6 +1394,9 @@
       if (state.backendOnline) {
         sbBackend.className = 'inline-flex items-center gap-1.5 font-semibold text-[#2D7A76]';
         sbBackend.innerHTML = '<span class="status-dot-pulse h-1.5 w-1.5 rounded-full bg-[#10B981]"></span>Terhubung';
+      } else if (state.browserAiMode) {
+        sbBackend.className = 'inline-flex items-center gap-1.5 font-semibold text-[#2D7A76]';
+        sbBackend.innerHTML = '<span class="status-dot-pulse h-1.5 w-1.5 rounded-full bg-[#10B981]"></span>AI Browser';
       } else {
         sbBackend.className = 'inline-flex items-center gap-1.5 font-semibold text-[#B84562]';
         sbBackend.innerHTML = '<span class="h-1.5 w-1.5 rounded-full bg-[#B84562]"></span>Offline';
@@ -1386,7 +1420,7 @@
     const statModelSub = document.getElementById('stat-model-subtext');
     const statModelIcon = document.getElementById('stat-model-icon-wrap');
     if (statModel && statModelSub && statModelIcon) {
-      if (!state.backendOnline) {
+      if (!state.backendOnline && !state.browserAiMode) {
         statModel.textContent = 'Server Offline';
         statModel.className = 'font-heading mt-2.5 text-lg font-bold text-[#B84562]';
         statModelSub.textContent = 'Menunggu koneksi server lokal';
@@ -1394,7 +1428,9 @@
       } else if (state.modelLoaded) {
         statModel.textContent = 'Siap digunakan';
         statModel.className = 'font-heading mt-2.5 text-lg font-bold text-[#2D7A76]';
-        statModelSub.textContent = 'Deteksi isyarat real-time aktif';
+        statModelSub.textContent = state.browserAiMode
+          ? 'Deteksi AI berjalan langsung di browser'
+          : 'Deteksi isyarat real-time aktif';
         statModelIcon.className = 'flex h-9 w-9 shrink-0 items-center justify-center rounded-[10px] bg-[#ECF5F4] text-[#2D7A76]';
       } else {
         statModel.textContent = 'Belum Dimuat';
@@ -1418,11 +1454,14 @@
 
     const diagMp = document.getElementById('diag-mediapipe');
     if (diagMp) {
-      if (!state.backendOnline) {
+      if (!state.backendOnline && !state.browserAiMode) {
         diagMp.textContent = 'Server Offline';
         diagMp.className = 'font-mono-tabular mt-1 text-xs font-semibold text-[#B84562]';
+      } else if (state.browserAiMode && state.browserAiLoading) {
+        diagMp.textContent = 'Memuat MediaPipe Web...';
+        diagMp.className = 'font-mono-tabular mt-1 text-xs font-semibold text-amber-600';
       } else if (state.mediapipeReady) {
-        diagMp.textContent = 'Siap (21 Landmark)';
+        diagMp.textContent = state.browserAiMode ? 'Siap (MediaPipe Web)' : 'Siap (21 Landmark)';
         diagMp.className = 'font-mono-tabular mt-1 text-xs font-semibold text-[#2D7A76]';
       } else {
         diagMp.textContent = 'Tidak Tersedia';
@@ -1434,7 +1473,7 @@
     const pillModel = document.getElementById('diag-pill-model');
     if (pillModel) {
       if (state.modelLoaded) {
-        pillModel.textContent = 'Model Siap';
+        pillModel.textContent = state.browserAiMode ? 'Model Web Siap' : 'Model Siap';
         pillModel.className = 'font-mono-tabular rounded-full bg-[#ECF5F4] px-2.5 py-0.5 text-[11px] font-medium text-[#2D7A76]';
       } else {
         pillModel.textContent = 'Model Belum Dimuat';
@@ -1444,7 +1483,7 @@
 
     const pillMp = document.getElementById('diag-pill-mp');
     if (pillMp) {
-      if (!state.backendOnline) {
+      if (!state.backendOnline && !state.browserAiMode) {
         pillMp.textContent = 'Landmark: Offline';
         pillMp.className = 'font-mono-tabular rounded-full bg-[#FBF1F1] px-2.5 py-0.5 text-[11px] font-medium text-[#B84562]';
       } else if (state.mediapipeReady) {
@@ -1469,13 +1508,13 @@
     const pillWs = document.getElementById('diag-pill-ws');
 
     if (waitingBanner) {
-      // Tampilkan banner status eksplisit saat kamera aktif tetapi backend offline atau model belum dimuat
+      // Tampilkan banner status eksplisit saat kamera aktif tetapi backend offline dan AI browser juga belum siap
       waitingBanner.classList.toggle('hidden', !(state.cameraActive && !state.modelLoaded));
       const waitMsg = document.getElementById('model-waiting-message');
       if (waitMsg) {
-        if (!state.backendOnline) {
+        if (!state.backendOnline && !state.browserAiMode) {
           waitMsg.innerHTML =
-            '<span class="font-semibold text-amber-950">Server AI belum terhubung:</span> Hubungkan backend Python (Hugging Face Spaces / Railway) di env <code>ISYARATKU_BACKEND_URL</code> Vercel agar deteksi otomatis aktif.';
+            '<span class="font-semibold text-amber-950">Model AI gagal dimuat:</span> Pastikan koneksi internet stabil agar file model <code>web_model.json</code> dapat dimuat di browser.';
         } else {
           waitMsg.innerHTML =
             '<span class="font-semibold text-amber-950">Model belum dimuat:</span> Kamera aktif — menunggu file model di folder <code>models/</code>.';
@@ -1504,6 +1543,11 @@
       } else if (state.backendOnline) {
         diagWs.textContent = state.cameraActive ? 'Menghubungkan WS...' : 'API Online (Standby)';
         diagWs.className = 'font-mono-tabular mt-1 text-xs font-semibold text-[#2D7A76]';
+      } else if (state.browserAiMode) {
+        diagWs.textContent = state.browserAiLoading
+          ? 'Memuat MediaPipe Web...'
+          : 'AI Browser (On-Device)';
+        diagWs.className = 'font-mono-tabular mt-1 text-xs font-semibold text-[#2D7A76]';
       } else {
         diagWs.textContent = 'Terputus (Offline)';
         diagWs.className = 'font-mono-tabular mt-1 text-xs font-semibold text-[#B84562]';
@@ -1517,6 +1561,9 @@
       } else if (state.backendOnline) {
         pillWs.textContent = 'API Online';
         pillWs.className = 'font-mono-tabular rounded-full bg-[#F4F3E8] px-2.5 py-0.5 text-[11px] font-medium text-[#2D7A76]';
+      } else if (state.browserAiMode) {
+        pillWs.textContent = 'AI Browser';
+        pillWs.className = 'font-mono-tabular rounded-full bg-[#ECF5F4] px-2.5 py-0.5 text-[11px] font-medium text-[#2D7A76]';
       } else {
         pillWs.textContent = 'API Offline';
         pillWs.className = 'font-mono-tabular rounded-full bg-[#FBF1F1] px-2.5 py-0.5 text-[11px] font-medium text-[#B84562]';
@@ -1527,9 +1574,15 @@
       if (!state.cameraActive) {
         overlayDot.className = 'h-2 w-2 rounded-full bg-[#94A3B8]';
         overlayText.textContent = 'Kamera Nonaktif';
+      } else if (state.browserAiMode && state.browserAiLoading) {
+        overlayDot.className = 'status-dot-pulse h-2 w-2 rounded-full bg-amber-500';
+        overlayText.textContent = 'Memuat AI Browser...';
       } else if (!state.modelLoaded) {
         overlayDot.className = 'status-dot-pulse h-2 w-2 rounded-full bg-amber-500';
         overlayText.textContent = 'Kamera Aktif — Menunggu Model';
+      } else if (state.browserAiMode) {
+        overlayDot.className = 'status-dot-pulse h-2 w-2 rounded-full bg-[#10B981]';
+        overlayText.textContent = 'Kamera Aktif (AI Browser)';
       } else {
         overlayDot.className = 'status-dot-pulse h-2 w-2 rounded-full bg-[#10B981]';
         overlayText.textContent = 'Kamera Aktif';
@@ -1703,15 +1756,20 @@
       }
 
       await checkBackendHealth();
-      connectWebSocket();
-      updateTranslatorBanners();
-
-      if (state.modelLoaded) {
-        showToast('Kamera aktif. Deteksi real-time dimulai.', 'success');
-      } else if (!state.backendOnline) {
-        showToast('Kamera aktif (Server AI belum terhubung).', 'warning');
+      if (state.backendOnline) {
+        connectWebSocket();
+        updateTranslatorBanners();
+        if (state.modelLoaded) {
+          showToast('Kamera aktif. Deteksi real-time dimulai.', 'success');
+        } else {
+          showToast('Kamera aktif. Menunggu integrasi model CV pada backend Python.', 'warning');
+        }
+      } else if (state.browserAiMode && window.IsyaratWebAI) {
+        updateTranslatorBanners();
+        startBrowserAiLoop();
       } else {
-        showToast('Kamera aktif. Menunggu integrasi model CV pada backend Python.', 'warning');
+        updateTranslatorBanners();
+        showToast('Kamera aktif, namun model AI belum berhasil dimuat.', 'warning');
       }
     } catch (err) {
       state.cameraActive = false;
@@ -1739,7 +1797,79 @@
     }
   }
 
+  function stopBrowserAiLoop() {
+    if (state.browserAiTimer) {
+      clearInterval(state.browserAiTimer);
+      state.browserAiTimer = null;
+    }
+    state.browserAiBusy = false;
+    state.browserAiLoading = false;
+  }
+
+  async function startBrowserAiLoop() {
+    if (!state.cameraActive || !window.IsyaratWebAI) return;
+    stopBrowserAiLoop();
+
+    const wasReady = window.IsyaratWebAI.isLandmarkerReady();
+    if (!wasReady) {
+      state.browserAiLoading = true;
+      renderSystemStatusUI();
+      showToast('Memuat sensor tangan MediaPipe di browser (pertama kali ~5 detik)...', 'info');
+    }
+
+    try {
+      await Promise.all([
+        window.IsyaratWebAI.loadModel(),
+        window.IsyaratWebAI.initHandLandmarker(),
+      ]);
+    } catch (err) {
+      state.browserAiLoading = false;
+      state.mediapipeReady = false;
+      renderSystemStatusUI();
+      showToast(
+        `Gagal memuat MediaPipe Web (${err?.message || 'periksa koneksi internet'}).`,
+        'error'
+      );
+      return;
+    }
+
+    if (!state.cameraActive) {
+      state.browserAiLoading = false;
+      return;
+    }
+
+    state.browserAiLoading = false;
+    state.browserAiReady = true;
+    state.mediapipeReady = true;
+    renderSystemStatusUI();
+    showToast('AI Browser siap! Arahkan tangan ke kamera untuk menerjemahkan.', 'success');
+
+    const video = document.getElementById('webcam-video');
+    state.browserAiTimer = setInterval(() => {
+      if (!state.cameraActive || state.browserAiBusy || !video || video.readyState < 2) {
+        return;
+      }
+      state.browserAiBusy = true;
+      try {
+        const threshold = Number(state.settings.confidence_threshold ?? 0.55);
+        const payload = window.IsyaratWebAI.processVideoFrame(
+          video,
+          state.activeMode,
+          threshold
+        );
+        if (payload) {
+          handleWsMessage(payload);
+        }
+      } catch {
+        // Lewati frame bila transisi video/orientation sedang berlangsung
+      } finally {
+        state.browserAiBusy = false;
+      }
+    }, 140);
+  }
+
   function stopCamera() {
+    stopBrowserAiLoop();
     if (state.frameTimer) {
       clearInterval(state.frameTimer);
       state.frameTimer = null;

@@ -1815,7 +1815,8 @@
   <!-- Container Toast Notification (Diangkat di atas Bottom Nav pada layar mobile) -->
   <div id="toast-container" class="pointer-events-none fixed bottom-20 left-3.5 right-3.5 z-50 flex flex-col gap-2.5 sm:left-auto sm:right-5 sm:max-w-sm lg:bottom-5" aria-live="polite"></div>
 
-  <!-- Application Logic -->
+  <!-- Application Logic (Browser AI Engine + SPA App) -->
+  <script src="/static/js/web_ai.js?v={{ asset_v | default(1) }}"></script>
   <script src="/static/js/app.js?v={{ asset_v | default(1) }}"></script>
 </body>
 </html>
