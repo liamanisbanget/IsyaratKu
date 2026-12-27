@@ -5,10 +5,10 @@
 .agents
 __pycache__
 *.pyc
-core/
-data/
-dataset/
-models/
+/core/
+/data/
+/dataset/
+/models/
 main.py
 Dockerfile
 .dockerignore

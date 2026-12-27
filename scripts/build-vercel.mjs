@@ -63,8 +63,13 @@ if (html.includes(appScriptMarker)) {
 
 fs.writeFileSync(path.join(OUT_DIR, 'index.html'), html, 'utf-8');
 
-// Salin seluruh aset statis (CSS, JS, logo, foto & video Kamus)
+// Salin seluruh aset statis (CSS, JS, logo, foto & video Kamus, dan model AI browser)
 fs.cpSync(STATIC_SRC, STATIC_DST, { recursive: true });
+
+const webModelDst = path.join(STATIC_DST, 'models', 'web_model.json');
+if (!fs.existsSync(webModelDst)) {
+  throw new Error('[build-vercel] GAGAL: static/models/web_model.json tidak ditemukan di output public/!');
+}
 
 console.log(`[build-vercel] Output siap di: ${OUT_DIR}`);
 console.log(`[build-vercel] Asset version: ${buildVersion}`);

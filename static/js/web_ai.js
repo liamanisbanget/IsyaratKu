@@ -17,7 +17,7 @@
     'https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/wasm';
   const HAND_LANDMARKER_MODEL =
     'https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task';
-  const WEB_MODEL_URL = '/static/models/web_model.json';
+  const WEB_MODEL_URL = '/static/models/web_model.json?v=2';
 
   // Persis sama dengan core/detector.py (zero train-serving skew)
   const FINGER_ANGLE_TRIPLETS = [
