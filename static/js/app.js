@@ -1599,23 +1599,32 @@
   // --------------------------------------------------------------------------
   // Webcam & WebSocket Real-Time (ANTI-FAKE DETECTION)
   // --------------------------------------------------------------------------
-  async function populateCameraDevices() {
-    const select = document.getElementById('camera-device-select');
-    if (!select || !navigator.mediaDevices || !navigator.mediaDevices.enumerateDevices) return;
+  function isVirtualCameraLabel(label) {
+    return /\bobs\b|virtual|snap camera|manycam|vcam|xsplit/i.test(String(label || ''));
+  }
+
+  async function populateCameraDevices(activeDeviceId = '') {
+    const selects = [
+      document.getElementById('camera-device-select'),
+      document.getElementById('dataset-camera-select'),
+    ].filter(Boolean);
+    if (selects.length === 0 || !navigator.mediaDevices || !navigator.mediaDevices.enumerateDevices) return;
     try {
       const devices = await navigator.mediaDevices.enumerateDevices();
       const videoInputs = devices.filter((d) => d.kind === 'videoinput');
-      const prevValue = select.value;
-      select.innerHTML = '<option value="">Kamera Default</option>';
-      videoInputs.forEach((dev, idx) => {
-        const opt = document.createElement('option');
-        opt.value = dev.deviceId;
-        opt.textContent = dev.label || `Webcam ${idx + 1}`;
-        select.appendChild(opt);
+      selects.forEach((select) => {
+        const prevValue = activeDeviceId || select.value;
+        select.innerHTML = '<option value="">Kamera Otomatis (Asli)</option>';
+        videoInputs.forEach((dev, idx) => {
+          const opt = document.createElement('option');
+          opt.value = dev.deviceId;
+          opt.textContent = dev.label || `Webcam ${idx + 1}`;
+          select.appendChild(opt);
+        });
+        if (prevValue && Array.from(select.options).some((o) => o.value === prevValue)) {
+          select.value = prevValue;
+        }
       });
-      if (prevValue && Array.from(select.options).some((o) => o.value === prevValue)) {
-        select.value = prevValue;
-      }
     } catch {
       // Abaikan jika browser belum mengizinkan enumerasi perangkat
     }
@@ -1652,6 +1661,20 @@
       attempts.push({ deviceId: { exact: selectedDeviceId }, width: { ideal: 640 }, height: { ideal: 480 } });
       attempts.push({ deviceId: { exact: selectedDeviceId } });
     } else {
+      // Jika pengguna memilih otomatis, hindari kamera virtual (mis. OBS Virtual Camera) dan pilih webcam fisik dulu
+      if (navigator.mediaDevices.enumerateDevices) {
+        try {
+          const devices = await navigator.mediaDevices.enumerateDevices();
+          const physicalCams = devices.filter(
+            (d) => d.kind === 'videoinput' && d.deviceId && d.label && !isVirtualCameraLabel(d.label)
+          );
+          physicalCams.forEach((cam) => {
+            attempts.push({ deviceId: { exact: cam.deviceId }, width: { ideal: 640 }, height: { ideal: 480 } });
+          });
+        } catch {
+          // Lanjut ke fallback standar
+        }
+      }
       // Prioritaskan kamera depan (selfie) pada HP, lalu fallback kompatibel untuk semua webcam
       attempts.push({ facingMode: { ideal: 'user' }, width: { ideal: 640 }, height: { ideal: 480 } });
       attempts.push({ width: { ideal: 640 }, height: { ideal: 480 } });
@@ -1661,7 +1684,30 @@
     let lastError = null;
     for (const videoConstraint of attempts) {
       try {
-        return await navigator.mediaDevices.getUserMedia({ video: videoConstraint, audio: false });
+        const stream = await navigator.mediaDevices.getUserMedia({ video: videoConstraint, audio: false });
+        // Jika izin baru diberikan dan stream pertama ternyata jatuh ke OBS Virtual Camera,
+        // otomatis alihkan ke webcam fisik bila tersedia.
+        if (!selectedDeviceId && navigator.mediaDevices.enumerateDevices) {
+          const track = stream.getVideoTracks()[0];
+          if (track && isVirtualCameraLabel(track.label)) {
+            try {
+              const devices = await navigator.mediaDevices.enumerateDevices();
+              const physicalCam = devices.find(
+                (d) => d.kind === 'videoinput' && d.deviceId && !isVirtualCameraLabel(d.label)
+              );
+              if (physicalCam) {
+                stream.getTracks().forEach((t) => t.stop());
+                return await navigator.mediaDevices.getUserMedia({
+                  video: { deviceId: { exact: physicalCam.deviceId }, width: { ideal: 640 }, height: { ideal: 480 } },
+                  audio: false,
+                });
+              }
+            } catch {
+              // Pertahankan stream yang sudah berhasil dibuka
+            }
+          }
+        }
+        return stream;
       } catch (err) {
         lastError = err;
         if (err?.name === 'NotAllowedError' || err?.name === 'PermissionDeniedError') {
@@ -3005,7 +3051,10 @@
     }
 
     try {
-      const selectedDeviceId = document.getElementById('camera-device-select')?.value || '';
+      const selectedDeviceId =
+        document.getElementById('dataset-camera-select')?.value ||
+        document.getElementById('camera-device-select')?.value ||
+        '';
       const stream = await requestCameraStream(selectedDeviceId);
       state.datasetStream = stream;
       state.datasetCamActive = true;
@@ -3017,6 +3066,8 @@
         video.classList.remove('hidden');
         await safePlayVideo(video);
       }
+      const activeTrackDevId = stream.getVideoTracks()[0]?.getSettings?.()?.deviceId || '';
+      await populateCameraDevices(selectedDeviceId || activeTrackDevId);
       document.getElementById('dataset-overlay-canvas')?.classList.remove('hidden');
       document.getElementById('dataset-camera-placeholder')?.classList.add('hidden');
       document.getElementById('btn-dataset-start-cam')?.setAttribute('disabled', 'true');
@@ -3640,6 +3691,16 @@
     // Halaman Admin Perekam Dataset (#dataset)
     document.getElementById('btn-dataset-start-cam')?.addEventListener('click', startDatasetCamera);
     document.getElementById('btn-dataset-stop-cam')?.addEventListener('click', stopDatasetCamera);
+    document.getElementById('dataset-camera-select')?.addEventListener('change', async (e) => {
+      const val = e.target.value;
+      const mainSel = document.getElementById('camera-device-select');
+      if (mainSel && mainSel.value !== val) mainSel.value = val;
+      if (state.datasetCamActive) {
+        stopDatasetCamera();
+        await new Promise((resolve) => setTimeout(resolve, 180));
+        await startDatasetCamera();
+      }
+    });
     document.getElementById('btn-record-dataset')?.addEventListener('click', toggleDatasetRecording);
     document.getElementById('dataset-frame-target')?.addEventListener('input', updateDatasetRecordButtonState);
     document.getElementById('btn-refresh-dataset')?.addEventListener('click', async () => {
