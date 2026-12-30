@@ -1661,15 +1661,20 @@
       attempts.push({ deviceId: { exact: selectedDeviceId }, width: { ideal: 640 }, height: { ideal: 480 } });
       attempts.push({ deviceId: { exact: selectedDeviceId } });
     } else {
-      // Jika pengguna memilih otomatis, hindari kamera virtual (mis. OBS Virtual Camera) dan pilih webcam fisik dulu
+      // Jika pengguna memilih otomatis, hindari kamera virtual (OBS) dan prioritaskan Integrated/webcam fisik
       if (navigator.mediaDevices.enumerateDevices) {
         try {
           const devices = await navigator.mediaDevices.enumerateDevices();
-          const physicalCams = devices.filter(
-            (d) => d.kind === 'videoinput' && d.deviceId && d.label && !isVirtualCameraLabel(d.label)
-          );
+          const physicalCams = devices
+            .filter((d) => d.kind === 'videoinput' && d.deviceId && d.label && !isVirtualCameraLabel(d.label))
+            .sort((a, b) => {
+              const aPref = /integrated|built-in|laptop|front|hd\s*camera/i.test(a.label) ? 0 : 1;
+              const bPref = /integrated|built-in|laptop|front|hd\s*camera/i.test(b.label) ? 0 : 1;
+              return aPref - bPref;
+            });
           physicalCams.forEach((cam) => {
             attempts.push({ deviceId: { exact: cam.deviceId }, width: { ideal: 640 }, height: { ideal: 480 } });
+            attempts.push({ deviceId: { exact: cam.deviceId } });
           });
         } catch {
           // Lanjut ke fallback standar
@@ -1685,25 +1690,34 @@
     for (const videoConstraint of attempts) {
       try {
         const stream = await navigator.mediaDevices.getUserMedia({ video: videoConstraint, audio: false });
-        // Jika izin baru diberikan dan stream pertama ternyata jatuh ke OBS Virtual Camera,
-        // otomatis alihkan ke webcam fisik bila tersedia.
+        // Jika izin baru diberikan dan stream pertama jatuh ke kamera virtual (OBS),
+        // coba buka webcam fisik DULU baru hentikan stream virtual bila berhasil.
         if (!selectedDeviceId && navigator.mediaDevices.enumerateDevices) {
           const track = stream.getVideoTracks()[0];
           if (track && isVirtualCameraLabel(track.label)) {
             try {
               const devices = await navigator.mediaDevices.enumerateDevices();
-              const physicalCam = devices.find(
-                (d) => d.kind === 'videoinput' && d.deviceId && !isVirtualCameraLabel(d.label)
-              );
-              if (physicalCam) {
-                stream.getTracks().forEach((t) => t.stop());
-                return await navigator.mediaDevices.getUserMedia({
-                  video: { deviceId: { exact: physicalCam.deviceId }, width: { ideal: 640 }, height: { ideal: 480 } },
-                  audio: false,
+              const physicalCams = devices
+                .filter((d) => d.kind === 'videoinput' && d.deviceId && !isVirtualCameraLabel(d.label))
+                .sort((a, b) => {
+                  const aPref = /integrated|built-in|laptop|front|hd\s*camera/i.test(a.label) ? 0 : 1;
+                  const bPref = /integrated|built-in|laptop|front|hd\s*camera/i.test(b.label) ? 0 : 1;
+                  return aPref - bPref;
                 });
+              for (const cam of physicalCams) {
+                try {
+                  const realStream = await navigator.mediaDevices.getUserMedia({
+                    video: { deviceId: { exact: cam.deviceId }, width: { ideal: 640 }, height: { ideal: 480 } },
+                    audio: false,
+                  });
+                  stream.getTracks().forEach((t) => t.stop());
+                  return realStream;
+                } catch {
+                  // Coba kamera fisik berikutnya
+                }
               }
             } catch {
-              // Pertahankan stream yang sudah berhasil dibuka
+              // Pertahankan stream yang sudah aktif
             }
           }
         }
@@ -3051,6 +3065,10 @@
     }
 
     try {
+      if (state.datasetStream) {
+        state.datasetStream.getTracks().forEach((t) => t.stop());
+        state.datasetStream = null;
+      }
       const selectedDeviceId =
         document.getElementById('dataset-camera-select')?.value ||
         document.getElementById('camera-device-select')?.value ||
@@ -3083,7 +3101,13 @@
       showToast('Kamera perekam dataset aktif.', 'success');
     } catch (err) {
       state.datasetCamActive = false;
-      showToast(`Gagal mengaktifkan kamera perekam (${err?.name || 'Error'}).`, 'error');
+      const hint =
+        err?.name === 'NotReadableError'
+          ? 'Kamera sedang dipakai tab/aplikasi lain (tutup tab Vercel / OBS / Zoom lalu coba lagi).'
+          : err?.name === 'NotAllowedError'
+            ? 'Izin kamera ditolak browser. Klik ikon gembok di kiri alamat URL lalu Izinkan Kamera.'
+            : `${err?.name || 'Error'}: ${err?.message || 'Coba pilih kamera lain di dropdown.'}`;
+      showToast(`Gagal mengaktifkan kamera: ${hint}`, 'error');
     }
   }
 
