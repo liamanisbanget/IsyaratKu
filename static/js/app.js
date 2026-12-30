@@ -1313,6 +1313,12 @@
     saveLocalSettings();
     applySettingsToUI();
 
+    if (state.browserAiMode && !state.backendOnline) {
+      setSettingsSaveBadge('saved');
+      showToast('Pengaturan berhasil disimpan.', 'success');
+      return;
+    }
+
     try {
       const res = await fetch(`${getApiBaseUrl()}/api/settings`, {
         method: 'POST',
@@ -1330,7 +1336,7 @@
       await checkBackendHealth();
     } catch {
       setSettingsSaveBadge('saved');
-      showToast('Pengaturan disimpan secara lokal (backend sedang offline).', 'warning');
+      showToast('Pengaturan berhasil disimpan di perangkat ini.', 'success');
     }
   }
 
@@ -2718,6 +2724,20 @@
       return;
     }
 
+    if (state.browserAiMode && !state.backendOnline) {
+      const localItem = {
+        id: `local-${Date.now()}`,
+        text: cleaned,
+        mode,
+        timestamp: new Date().toISOString(),
+      };
+      state.history.unshift(localItem);
+      saveLocalHistory();
+      renderHistory();
+      showToast('Terjemahan berhasil disimpan ke Riwayat.', 'success');
+      return;
+    }
+
     try {
       const res = await fetch(`${getApiBaseUrl()}/api/history`, {
         method: 'POST',
@@ -2741,7 +2761,7 @@
       state.history.unshift(localItem);
       saveLocalHistory();
       renderHistory();
-      showToast('Tersimpan di penyimpanan lokal (backend offline).', 'warning');
+      showToast('Terjemahan berhasil disimpan ke Riwayat.', 'success');
     }
   }
 
@@ -2750,13 +2770,18 @@
     saveLocalHistory();
     renderHistory();
 
+    if (state.browserAiMode && !state.backendOnline) {
+      showToast('Item riwayat dihapus.', 'info');
+      return;
+    }
+
     try {
       await fetch(`${getApiBaseUrl()}/api/history/${encodeURIComponent(id)}`, {
         method: 'DELETE',
       });
       showToast('Item riwayat dihapus.', 'info');
     } catch {
-      showToast('Item dihapus secara lokal.', 'info');
+      showToast('Item riwayat dihapus.', 'info');
     }
   }
 
@@ -2766,11 +2791,16 @@
     renderHistory();
     closeConfirmClearModal();
 
+    if (state.browserAiMode && !state.backendOnline) {
+      showToast('Seluruh riwayat terjemahan berhasil dihapus.', 'success');
+      return;
+    }
+
     try {
       await fetch(`${getApiBaseUrl()}/api/history`, { method: 'DELETE' });
       showToast('Seluruh riwayat terjemahan berhasil dihapus.', 'success');
     } catch {
-      showToast('Riwayat lokal berhasil dibersihkan.', 'info');
+      showToast('Seluruh riwayat terjemahan berhasil dihapus.', 'success');
     }
   }
 
@@ -3351,11 +3381,13 @@
         state.settings.default_mode = state.activeMode;
         saveLocalSettings();
         updateModeUI();
-        fetch(`${getApiBaseUrl()}/api/settings`, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ default_mode: state.activeMode }),
-        }).catch(() => {});
+        if (state.backendOnline) {
+          fetch(`${getApiBaseUrl()}/api/settings`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ default_mode: state.activeMode }),
+          }).catch(() => {});
+        }
         showToast(`Mode bahasa diubah ke ${state.activeMode}.`, 'info');
       });
     });
