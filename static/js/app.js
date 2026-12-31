@@ -2114,9 +2114,7 @@
       ctx.moveTo(bx2 - corner, by2); ctx.lineTo(bx2, by2); ctx.lineTo(bx2, by2 - corner);
       ctx.stroke();
 
-      // 2. Garis rangka tulang tangan (21 koneksi MediaPipe)
-      ctx.shadowColor = 'rgba(59, 130, 246, 0.55)';
-      ctx.shadowBlur = 6;
+      // 2. Garis rangka tulang tangan (21 koneksi MediaPipe — tanpa shadowBlur berat agar mulus)
       ctx.strokeStyle = handIdx === 0 ? '#38BDF8' : '#A78BFA';
       ctx.lineWidth = 2.6;
       ctx.beginPath();
@@ -2127,7 +2125,6 @@
         ctx.lineTo(bx, by);
       });
       ctx.stroke();
-      ctx.shadowBlur = 0;
 
       // 3. Titik 21 sendi jari (ujung jari hijau zamrud, sendi lain biru)
       pts.forEach(([x, y], idx) => {
@@ -2170,15 +2167,15 @@
 
       const vw = video.videoWidth || 640;
       const vh = video.videoHeight || 480;
-      const targetW = 480;
-      const targetH = Math.max(200, Math.round((vh / vw) * targetW));
+      const targetW = 320;
+      const targetH = Math.max(180, Math.round((vh / vw) * targetW));
       if (canvas.width !== targetW || canvas.height !== targetH) {
         canvas.width = targetW;
         canvas.height = targetH;
       }
 
       ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
-      const frameDataUrl = canvas.toDataURL('image/jpeg', 0.72);
+      const frameDataUrl = canvas.toDataURL('image/jpeg', 0.58);
 
       state.wsInFlight = true;
       state.wsLastSentAt = Date.now();
@@ -3113,6 +3110,7 @@
 
   function stopDatasetCamera() {
     if (state.datasetLoopTimer) {
+      clearTimeout(state.datasetLoopTimer);
       clearInterval(state.datasetLoopTimer);
       state.datasetLoopTimer = null;
     }
@@ -3154,29 +3152,40 @@
   }
 
   function startDatasetFrameLoop() {
-    if (state.datasetLoopTimer) clearInterval(state.datasetLoopTimer);
+    if (state.datasetLoopTimer) {
+      clearTimeout(state.datasetLoopTimer);
+      clearInterval(state.datasetLoopTimer);
+      state.datasetLoopTimer = null;
+    }
 
     const video = document.getElementById('dataset-video');
     const canvas = document.getElementById('dataset-capture-canvas');
     if (!video || !canvas) return;
     const ctx = canvas.getContext('2d');
 
-    state.datasetLoopTimer = setInterval(async () => {
-      if (!state.datasetCamActive || state.datasetInFlight || state.datasetSaving || video.readyState < 2) {
+    const scheduleNext = (delayMs) => {
+      if (!state.datasetCamActive) return;
+      state.datasetLoopTimer = setTimeout(tick, delayMs);
+    };
+
+    const tick = async () => {
+      if (!state.datasetCamActive) return;
+      if (state.datasetInFlight || state.datasetSaving || video.readyState < 2) {
+        scheduleNext(100);
         return;
       }
 
       const vw = video.videoWidth || 640;
       const vh = video.videoHeight || 480;
-      const targetW = 480;
-      const targetH = Math.max(200, Math.round((vh / vw) * targetW));
+      const targetW = 320;
+      const targetH = Math.max(180, Math.round((vh / vw) * targetW));
       if (canvas.width !== targetW || canvas.height !== targetH) {
         canvas.width = targetW;
         canvas.height = targetH;
       }
 
       ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
-      const frameDataUrl = canvas.toDataURL('image/jpeg', 0.72);
+      const frameDataUrl = canvas.toDataURL('image/jpeg', 0.58);
 
       state.datasetInFlight = true;
       try {
@@ -3222,8 +3231,11 @@
         // Abaikan error jaringan sesaat
       } finally {
         state.datasetInFlight = false;
+        scheduleNext(state.datasetRecording ? 75 : 110);
       }
-    }, 120);
+    };
+
+    scheduleNext(60);
   }
 
   function toggleDatasetRecording() {
